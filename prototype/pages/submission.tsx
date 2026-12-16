@@ -47,7 +47,7 @@ export function SubmissionPage({ submission: s }: { submission: Submission }) {
     <>
       <PageHeader
         title={s.title}
-        backHref="/"
+        backHref={to("/")}
         status={<ScreeningBadge size="md" submission={s} screening={screening} />}
         actions={
           screening.status === "needs" ? (
