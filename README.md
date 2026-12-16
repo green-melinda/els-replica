@@ -157,9 +157,9 @@ Follow these rules:
 
 ## How it gets published
 
-Every push to `main` runs [the publish workflow](.github/workflows/pages.yml). It checks types, builds the prototype and Storybook, and puts both on GitHub Pages. If a step fails, the live version stays as it was.
+Every push to `main` runs [the publish workflow](.github/workflows/pages.yml). It checks types, builds the prototype and Storybook, and puts both on the `gh-pages` branch. GitHub Pages serves that branch. If a step fails, the live version stays as it was.
 
-Keep the `gh-pages` branch, even though the workflow doesn't update it. Pushing that branch is what turned Pages on for this repo, and deleting it can take the site down.
+Don't edit or delete `gh-pages`. Each publish replaces what's on it, and the site goes down without it.
 
 ## Accessibility
 
