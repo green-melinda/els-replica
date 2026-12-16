@@ -1,0 +1,78 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Hero, NextPage, Page, Pairs, Roles, Section } from "../docs/blocks";
+
+<Meta title="Design System/Foundations/Colors" />
+
+<Page>
+<Hero group="Foundations" title="Colors">What each color is for. Every role points at a step in the palette. Pick by job, not by how the color looks.</Hero>
+
+<Section title="Surfaces" intro="What sits behind the content.">
+  <Roles items={[
+    ["background", "The page, cards and fields.", "White"],
+    ["panel", "The title panel and notes with a decision.", "Ash 100"],
+    ["muted", "Loading blocks and hover.", "Ash 200"],
+    ["selected", "The chosen option in a list.", "Petrol 200"],
+    ["table-header", "The top row of a table.", "Slate 100"],
+    ["overlay", "Covers the page behind a dialog.", "Ash 700, 40%"],
+  ]} />
+</Section>
+
+<Section title="Text">
+  <Roles items={[
+    ["foreground", "Headings and body text.", "Ash 1000"],
+    ["muted-foreground", "Helper text, dates and sources.", "Ash 700"],
+    ["role-foreground", "What someone does, above their name.", "Slate 600"],
+    ["link", "Links, and arrows that open things.", "Petrol 800"],
+    ["link-hover", "A link with the pointer on it.", "Petrol 900"],
+    ["alert-text", "Field errors and warnings in text.", "Red 700"],
+  ]} />
+</Section>
+
+<Section title="Actions">
+  <Roles items={[
+    ["primary", "The main button.", "Petrol 800"],
+    ["primary-hover", "Pointer on it.", "Petrol 900"],
+    ["primary-pressed", "Pressed.", "Petrol 1000"],
+    ["primary-subtle", "Hover behind outlined and text buttons.", "Petrol 100"],
+    ["destructive", "A button that rejects or deletes.", "Red 700"],
+    ["destructive-hover", "Pointer on it.", "Red 800"],
+    ["disabled", "A button that can't be used yet.", "Ash 500"],
+    ["disabled-foreground", "Text on a disabled button.", "Ash 700"],
+  ]} />
+</Section>
+
+<Section title="Lines">
+  <Roles items={[
+    ["border-strong", "Cards, fields and checkboxes.", "Line gray"],
+    ["border-hover", "Pointer on a field.", "Ash 700"],
+    ["border-active", "An open field or the current tab.", "Ash 800"],
+    ["border-error", "A field with a problem.", "Red 700"],
+    ["border-section", "Under filter groups, tabs and revisions.", "Ash 600"],
+    ["border", "General dividers.", "Ash 500"],
+    ["border-subtle", "Between citations.", "Ash 400"],
+    ["border-table", "Between table rows.", "Slate 300"],
+    ["border-table-header", "Under the top row of a table.", "Slate 900"],
+    ["rule", "The line beside a person.", "Slate 800"],
+    ["ring", "Keyboard focus.", "Petrol 800"],
+  ]} />
+</Section>
+
+<Section title="App chrome">
+  <Roles items={[
+    ["header", "The bar with the app name.", "Header blue"],
+    ["brand", "The line above the footer. Too light for small text.", "Orange rule"],
+  ]} />
+</Section>
+
+<Section title="Status" intro="Each background has its own text color. The number is the contrast between them, and text needs at least 4.5:1.">
+  <Pairs items={[
+    { surface: "status-neutral", text: "status-neutral-foreground", label: "Neutral. Needs review.", ratio: "14.2:1" },
+    { surface: "status-info", text: "status-info-foreground", label: "Info. Someone is screening it.", ratio: "7.5:1" },
+    { surface: "status-success", text: "status-success-foreground", label: "Success. No action needed.", ratio: "6.6:1" },
+    { surface: "status-warning", text: "status-warning-foreground", label: "Warning. More than one signal.", ratio: "4.7:1" },
+    { surface: "status-error", text: "status-error-foreground", label: "Error. Reject submission.", ratio: "11.7:1" },
+  ]} />
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Typography" />
+</Page>

@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Code, Hero, IconGrid, NextPage, Page, Section } from "../docs/blocks";
+import { changeIcons, interfaceIcons, signalIcons } from "../components/ui/icons";
+
+<Meta title="Design System/Foundations/Icons" />
+
+<Page>
+<Hero group="Foundations" title="Icons">Each icon has one meaning. Import it by that meaning from <Code>icons.tsx</Code>, so it's the same on every screen.</Hero>
+
+<Section title="Signals" intro="These say what kind of problem a submission has. Use them in badges, filters and section headings.">
+  <IconGrid icons={signalIcons} notes={{
+    authors: "Authorship changes and other odd author behavior.",
+    reviewers: "Possible reviewer misconduct.",
+    editors: "A problem with an editor's part in the submission.",
+    submission: "Problems in the manuscript itself.",
+    citations: "A jump in citations to someone's work.",
+    multiple: "More than one signal, or one that came back.",
+  }} />
+</Section>
+
+<Section title="Changes" intro="For rows in the authors table.">
+  <IconGrid icons={changeIcons} notes={{ added: "Added or edited in this revision.", removed: "Removed in this revision." }} />
+</Section>
+
+<Section title="Interface">
+  <IconGrid icons={interfaceIcons} />
+</Section>
+
+<Section title="Size">
+  <ul className="list-disc pl-6">
+    <li>16px beside small text</li>
+    <li>20px beside body text and in buttons</li>
+    <li>24px in table rows</li>
+    <li>32px beside section headings</li>
+  </ul>
+  <p className="mt-4">Put words next to an icon. The signal icons look alike at 16px, and nobody should have to memorize them.</p>
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Logos" />
+</Page>

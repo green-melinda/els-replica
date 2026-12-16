@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Cards, Hero, Page, PreviewCard, Section } from "../docs/blocks";
+import { componentCount } from "../docs/catalog";
+import { ComponentIndex } from "../docs/component-index";
+
+<Meta title="Design System/Components/Overview" />
+
+<Page>
+<Hero group="Design system" title="Components">The parts that make up the Check Integrity screens, grouped by the job they do. If no screen uses something, it isn't here.</Hero>
+
+<Section title={"All " + componentCount + " components"}>
+  <ComponentIndex />
+</Section>
+
+<Section title="Around the components">
+  <Cards>
+    <PreviewCard to="Design System/Foundations/Overview" title="Foundations" summary="The colors, type and space every component uses.">
+      {["primary", "foreground", "muted-foreground", "brand"].map((name) => (
+        <span key={name} className="size-8 rounded-pill" style={{ background: "var(--" + name + ")" }} />
+      ))}
+    </PreviewCard>
+    <PreviewCard to="Design System/App Chrome/Overview" title="App chrome" summary="The frame around every page.">
+      <span className="block w-40 border border-border-strong bg-background">
+        <span className="block h-4 bg-header" />
+        <span className="block h-16" />
+        <span className="block h-4 border-t-2 border-brand" />
+      </span>
+    </PreviewCard>
+  </Cards>
+</Section>
+</Page>

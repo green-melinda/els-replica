@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Hero, NextPage, Page, Section, Table } from "../docs/blocks";
+
+<Meta title="Design System/Foundations/Breakpoints" />
+
+<Page>
+<Hero group="Foundations" title="Breakpoints">The widths where a layout can change. They're Graphene's screen sizes.</Hero>
+
+<Section title="Widths" intro="Every Figma screen is 1440px wide. The phone and tablet behavior here is new and nobody has designed it yet.">
+  <Table
+    head={["Starts at", "Prefix", "What changes"]}
+    rows={[
+      ["0px", "None", "One column. Filters sit above the results."],
+      ["768px", "md:", "Facts and people line up in columns."],
+      ["1024px", "lg:", "Filters move to the left of the results."],
+      ["1440px", "xl:", "Nothing yet. This matches the Figma screens."],
+      ["1920px", "2xl:", "Nothing yet. Content stays 1130px wide."],
+    ]}
+  />
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Motion" />
+</Page>

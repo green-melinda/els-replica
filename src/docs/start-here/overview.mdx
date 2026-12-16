@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Cards, Hero, Page, PreviewCard, Section } from "../blocks";
+import { componentCount } from "../catalog";
+
+<Meta title="Start Here/Overview" />
+
+<Page>
+<Hero group="Start here" title="Els replica">A working design system for the Check Integrity screens, built from the Figma file.</Hero>
+
+<Section title="What's here">
+  <Cards columns={3}>
+    <PreviewCard to="Design System/Foundations/Overview" title="Foundations" summary="Color, type, icons, space, shape and motion.">
+      {["primary", "foreground", "muted-foreground", "brand"].map((name) => (
+        <span key={name} className="size-8 rounded-pill" style={{ background: "var(--" + name + ")" }} />
+      ))}
+    </PreviewCard>
+    <PreviewCard to="Design System/Components/Overview" title="Components" summary={componentCount + " parts, grouped by the job they do."}>
+      <span className="inline-flex h-8 items-center bg-primary px-3 text-primary-foreground">Button</span>
+    </PreviewCard>
+    <PreviewCard to="Design System/App Chrome/Overview" title="App chrome" summary="The header, footer and frame around every page.">
+      <span className="block w-32 border border-border-strong bg-background"><span className="block h-4 bg-header" /><span className="block h-12" /><span className="block h-4 border-t-2 border-brand" /></span>
+    </PreviewCard>
+  </Cards>
+</Section>
+
+<Section title="Where the values come from">
+  <p className="max-w-160">The Figma screens came first. They use Graphene, Elsevier's design system, so the full color families and screen sizes come from <a className="text-link underline" href="https://graphene.elsevier.com/storybook/">Graphene's public Storybook</a>. The Foundations overview lists where this system does something different, and why.</p>
+</Section>
+
+<Section title="What this isn't">
+  <p className="max-w-160">It's an independent study. Elsevier didn't make it and doesn't endorse it. There are no Elsevier logos or fonts in this repo, and the people, papers and journals in the examples are made up.</p>
+</Section>
+</Page>

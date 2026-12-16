@@ -1,0 +1,95 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Cards, Hero, Page, PreviewCard, Section, Table } from "../docs/blocks";
+import { interfaceIcons, signalIcons } from "../components/ui/icons";
+
+<Meta title="Design System/Foundations/Overview" />
+
+<Page>
+<Hero group="Design system" title="Foundations">The colors, type, icons, space, shape and motion behind every component. Change one here and it changes everywhere.</Hero>
+
+<Section title="Color" intro="Palette holds the raw values. Colors gives each one a job.">
+  <Cards>
+    <PreviewCard to="Design System/Foundations/Palette" title="Palette" summary="Seven color families, light to dark.">
+      <div className="grid w-full gap-1">
+        {["ash", "petrol", "green", "yellow", "red"].map((family) => (
+          <div key={family} className="flex h-4">
+            {[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200].map((step) => (
+              <span key={step} className="flex-1" style={{ background: "var(--" + family + "-" + step + ")" }} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </PreviewCard>
+    <PreviewCard to="Design System/Foundations/Colors" title="Colors" summary="Roles for surfaces, text, actions, lines and status.">
+      {["primary", "foreground", "muted-foreground", "brand", "status-info", "status-success", "status-warning", "status-error"].map((name) => (
+        <span key={name} className="size-8 rounded-pill border border-border" style={{ background: "var(--" + name + ")" }} />
+      ))}
+    </PreviewCard>
+  </Cards>
+</Section>
+
+<Section title="Type and symbols" intro="What the interface says, and the marks that go with it.">
+  <Cards columns={3}>
+    <PreviewCard to="Design System/Foundations/Typography" title="Typography" summary="One typeface, seven sizes, two weights.">
+      <span className="text-3xl font-bold">Aa</span>
+      <span className="text-muted-foreground">Noto Sans</span>
+    </PreviewCard>
+    <PreviewCard to="Design System/Foundations/Icons" title="Icons" summary="One icon per meaning, grouped by use.">
+      {Object.entries(signalIcons).map(([name, Icon]) => <Icon key={name} className="size-6" />)}
+    </PreviewCard>
+    <PreviewCard to="Design System/Foundations/Logos" title="Logos" summary="Where a logo goes, and why there isn't one.">
+      <span className="border border-dashed border-border-strong px-4 py-2 text-sm text-muted-foreground">Your logo</span>
+    </PreviewCard>
+  </Cards>
+</Section>
+
+<Section title="Space and shape" intro="How far apart things sit, how corners look, and what floats.">
+  <Cards>
+    <PreviewCard to="Design System/Foundations/Spacing" title="Spacing" summary="Eight steps on a 4px grid.">
+      <span className="flex items-end gap-2">
+        {[4, 8, 12, 16, 24, 32, 48, 64].map((step) => <span key={step} className="w-4 bg-primary" style={{ height: step }} />)}
+      </span>
+    </PreviewCard>
+    <PreviewCard to="Design System/Foundations/Border radius" title="Border radius" summary="Square controls, 4px cards, round counts.">
+      <span className="h-12 w-20 border-2 border-primary bg-selected" />
+      <span className="h-12 w-20 rounded-md border-2 border-primary bg-selected" />
+      <span className="h-12 w-20 rounded-pill border-2 border-primary bg-selected" />
+    </PreviewCard>
+    <PreviewCard to="Design System/Foundations/Elevation" title="Elevation" summary="Two shadows, for menus and dialogs.">
+      <span className="size-16 border border-border-strong bg-background" />
+      <span className="size-16 bg-background shadow-medium" />
+      <span className="size-16 bg-background shadow-high" />
+    </PreviewCard>
+    <PreviewCard to="Design System/Foundations/Breakpoints" title="Breakpoints" summary="Four widths where the layout can change.">
+      <span className="h-12 w-8 border-2 border-primary" />
+      <span className="h-12 w-16 border-2 border-primary" />
+      <span className="h-16 w-24 border-2 border-primary" />
+    </PreviewCard>
+  </Cards>
+</Section>
+
+<Section title="Behavior" intro="How fast things respond.">
+  <Cards>
+    <PreviewCard to="Design System/Foundations/Motion" title="Motion" summary="Two speeds and one curve, from the Figma prototype.">
+      <span className="h-4 w-48 bg-muted"><span className="block size-4 bg-primary" /></span>
+    </PreviewCard>
+  </Cards>
+</Section>
+
+<Section title="Where this differs from Figma" intro="The Figma file is the source for everything here. These are the places this system does something else, on purpose.">
+  <Table
+    head={["What", "In Figma", "Here", "Why"]}
+    rows={[
+      ["Checkbox and field outlines", "#a8a8a8", "#858585", "The lighter gray has 2.4:1 contrast on white. Accessibility guidelines ask for 3:1. #858585 is the card outline from the same file."],
+      ["Disabled buttons", "White text on gray", "Dark gray text on gray", "The white text is hard to read."],
+      ["Hints in fields", "Inside the field", "Below the field", "A hint inside the field goes away as soon as someone types."],
+      ["Main button", "Bright blue in 2024, petrol in 2025", "Petrol", "Follows the newer screens."],
+      ["Reject badge", "Red on some screens, green on others", "Red", "Green also means no action needed."],
+      ["Red icons and errors", "Three close reds: #d60009, #bc1a23, #b62026", "#d60009", "It's the one in Graphene's red family, and Figma uses it for the outline on a field error."],
+      ["Small gaps", "6px in buttons and medium badges", "8px", "Keeps everything on a 4px grid."],
+      ["Typeface", "Elsevier Sans", "Noto Sans", "Elsevier Sans is proprietary. Noto Sans is free and has a similar weight and width."],
+      ["Icons", "Graphene's set", "Lucide", "Same meanings, drawn by someone else, free to use."],
+    ]}
+  />
+</Section>
+</Page>

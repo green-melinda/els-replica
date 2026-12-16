@@ -1,0 +1,286 @@
+/* Layer 1: palette. Raw values, named after their color. Components never
+   read these.
+
+   The ramps are Graphene's light theme, the library the Figma file links to:
+   https://graphene.elsevier.com/storybook/
+   Slate, line gray, header blue and the oranges come straight from the Figma
+   screens. They aren't steps in a Graphene ramp. */
+:root {
+  --ash-100: #fafafa;
+  --ash-200: #f5f5f5;
+  --ash-300: #f0f0f0;
+  --ash-400: #e6e6e6;
+  --ash-500: #d1d1d1;
+  --ash-600: #a8a8a8;
+  --ash-700: #6b6b6b;
+  --ash-800: #424242;
+  --ash-900: #2e2e2e;
+  --ash-1000: #242424;
+  --ash-1100: #1f1f1f;
+  --ash-1200: #1a1a1a;
+
+  --petrol-100: #ebf8ff;
+  --petrol-200: #e0f4ff;
+  --petrol-300: #d6f1ff;
+  --petrol-400: #c2eaff;
+  --petrol-500: #99dbff;
+  --petrol-600: #47beff;
+  --petrol-700: #009ef5;
+  --petrol-800: #006aa3;
+  --petrol-900: #004f7a;
+  --petrol-1000: #004266;
+  --petrol-1100: #003b5c;
+  --petrol-1200: #003552;
+
+  --green-100: #f5fff8;
+  --green-200: #ebfff0;
+  --green-300: #e0ffe9;
+  --green-400: #ccffda;
+  --green-500: #a3ffbc;
+  --green-600: #52ff81;
+  --green-700: #00d63b;
+  --green-800: #0d9634;
+  --green-900: #096724;
+  --green-1000: #004714;
+  --green-1100: #003d11;
+  --green-1200: #00330e;
+
+  --yellow-100: #fffdf5;
+  --yellow-200: #fffcf0;
+  --yellow-300: #fff9e5;
+  --yellow-400: #fff5d1;
+  --yellow-500: #ffeca8;
+  --yellow-600: #ffdb57;
+  --yellow-700: #ffc905;
+  --yellow-800: #b28c00;
+  --yellow-900: #8a6c00;
+  --yellow-1000: #755c00;
+  --yellow-1100: #6b5400;
+  --yellow-1200: #614c00;
+
+  --red-100: #fdf6f7;
+  --red-200: #ffebeb;
+  --red-300: #ffe0e1;
+  --red-400: #ffccce;
+  --red-500: #ffa3a7;
+  --red-600: #ff5259;
+  --red-700: #d60009;
+  --red-800: #850005;
+  --red-900: #5c0004;
+  --red-1000: #470003;
+  --red-1100: #3d0002;
+  --red-1200: #330002;
+
+  --blue-100: #eef3fb;
+  --blue-200: #dee8f7;
+  --blue-300: #cdddf4;
+  --blue-400: #9bb9e8;
+  --blue-500: #6593dc;
+  --blue-600: #0a6dff;
+  --blue-700: #0056d6;
+  --blue-800: #003485;
+  --blue-900: #00245c;
+  --blue-1000: #001c47;
+  --blue-1100: #00183d;
+  --blue-1200: #001433;
+
+  --slate-100: #e7eaef;
+  --slate-300: #a8b0bd;
+  --slate-600: #566780;
+  --slate-800: #354050;
+  --slate-900: #252c37;
+
+  --white: #ffffff;
+  --line-gray: #858585;
+  --header-blue: #006da3;
+  --orange-rule: #eb6500;
+  --orange-mark: #ff6c00;
+}
+
+/* Layer 2: slots. Each one is a job. Components read these and nothing else. */
+:root {
+  /* Surfaces */
+  --background: var(--white);
+  --panel: var(--ash-100);
+  --muted: var(--ash-200);
+  --placeholder-fill: var(--ash-400);
+  --selected: var(--petrol-200);
+  --table-header: var(--slate-100);
+  --overlay: #6b6b6b66;
+
+  /* Text */
+  --foreground: var(--ash-1000);
+  --muted-foreground: var(--ash-700);
+  --role-foreground: var(--slate-600);
+
+  /* Actions */
+  --primary: var(--petrol-800);
+  --primary-hover: var(--petrol-900);
+  --primary-pressed: var(--petrol-1000);
+  --primary-foreground: var(--white);
+  --primary-subtle: var(--petrol-100);
+  --link: var(--petrol-800);
+  --link-hover: var(--petrol-900);
+  --destructive: var(--red-700);
+  --destructive-hover: var(--red-800);
+  --destructive-foreground: var(--white);
+  --disabled: var(--ash-500);
+  --disabled-foreground: var(--ash-700);
+
+  /* Lines */
+  --border: var(--ash-500);
+  --border-subtle: var(--ash-400);
+  --border-section: var(--ash-600);
+  --border-strong: var(--line-gray);
+  --border-hover: var(--ash-700);
+  --border-active: var(--ash-800);
+  --border-error: var(--red-700);
+  --border-table: var(--slate-300);
+  --border-table-header: var(--slate-900);
+  --rule: var(--slate-800);
+  --ring: var(--petrol-800);
+
+  /* App chrome */
+  --header: var(--header-blue);
+  --header-foreground: var(--white);
+  --brand: var(--orange-rule);
+
+  /* Status */
+  --status-neutral: var(--ash-200);
+  --status-neutral-foreground: var(--ash-1000);
+  --status-info: var(--petrol-300);
+  --status-info-foreground: var(--petrol-900);
+  --status-success: var(--green-300);
+  --status-success-foreground: var(--green-900);
+  --status-warning: var(--yellow-300);
+  --status-warning-foreground: var(--yellow-900);
+  --status-error: var(--red-300);
+  --status-error-foreground: var(--red-900);
+  --alert-text: var(--red-700);
+
+  /* Type */
+  --typeface: "Noto Sans Variable", "Noto Sans", system-ui, sans-serif;
+
+  /* Shape */
+  --corner-control: 0px;
+  --corner: 4px;
+  --corner-pill: 9999px;
+  --line-width: 1px;
+  --line-width-strong: 2px;
+  --ring-width: 2px;
+
+  /* Elevation */
+  --lift-medium: 0 10px 40px #3333331a, 0 4px 4px #33333305;
+  --lift-high: 0 20px 80px #33333329, 0 4px 10px #3333330f;
+
+  /* Layout, measured on the 1440px Figma frames */
+  --page-width: 1130px;
+  --page-gutter: 32px;
+  --filter-width: 252px;
+
+  /* Motion, from the hover transitions in the Figma prototype */
+  --speed-fast: 200ms;
+  --speed-slow: 300ms;
+  --curve: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed-fast: 0ms;
+    --speed-slow: 0ms;
+  }
+}
+
+/* Layer 3: Tailwind classes that point at the slots. */
+@theme inline {
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-muted: var(--muted);
+  --color-placeholder-fill: var(--placeholder-fill);
+  --color-selected: var(--selected);
+  --color-table-header: var(--table-header);
+  --color-overlay: var(--overlay);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-role-foreground: var(--role-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-section: var(--border-section);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-border-active: var(--border-active);
+  --color-border-error: var(--border-error);
+  --color-border-table: var(--border-table);
+  --color-border-table-header: var(--border-table-header);
+  --color-rule: var(--rule);
+  --color-ring: var(--ring);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-brand: var(--brand);
+  --color-status-neutral: var(--status-neutral);
+  --color-status-neutral-foreground: var(--status-neutral-foreground);
+  --color-status-info: var(--status-info);
+  --color-status-info-foreground: var(--status-info-foreground);
+  --color-status-success: var(--status-success);
+  --color-status-success-foreground: var(--status-success-foreground);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-foreground: var(--status-warning-foreground);
+  --color-status-error: var(--status-error);
+  --color-status-error-foreground: var(--status-error-foreground);
+  --color-alert-text: var(--alert-text);
+
+  --font-sans: var(--typeface);
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 20px;
+  --text-lg--line-height: 28px;
+  --text-xl: 24px;
+  --text-xl--line-height: 32px;
+  --text-2xl: 32px;
+  --text-2xl--line-height: 40px;
+  --text-3xl: 40px;
+  --text-3xl--line-height: 48px;
+
+  --radius-control: var(--corner-control);
+  --radius-md: var(--corner);
+  --radius-pill: var(--corner-pill);
+  --shadow-medium: var(--lift-medium);
+  --shadow-high: var(--lift-high);
+
+  --default-transition-duration: var(--speed-fast);
+  --default-transition-timing-function: var(--curve);
+}
+
+/* Graphene's screen sizes. Anything under 768px is the phone layout. */
+@theme {
+  --breakpoint-sm: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--typeface);
+  }
+}

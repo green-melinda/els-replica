@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Hero, NextPage, Page, Ramp, Roles, Section } from "../docs/blocks";
+
+<Meta title="Design System/Foundations/Palette" />
+
+<Page>
+<Hero group="Foundations" title="Palette">The raw colors. Each family runs from 100, the lightest, to 1200, the darkest. Components never use these directly. They use the roles on the Colors page.</Hero>
+
+<Section title="Main colors" intro="Petrol is for actions and links. Ash is for text, lines and quiet backgrounds.">
+  <Ramp family="petrol" label="Petrol" />
+  <Ramp family="ash" label="Ash" />
+</Section>
+
+<Section title="Status colors" intro="The light steps are backgrounds and the dark ones are the text on top.">
+  <Ramp family="green" label="Green" />
+  <Ramp family="yellow" label="Yellow" />
+  <Ramp family="red" label="Red" />
+</Section>
+
+<Section title="Only in the screens" intro="These come from the Figma file and aren't full ramps.">
+  <Ramp family="slate" label="Slate" only={[100, 300, 600, 800, 900]} note="A cool gray for the authors table, role labels and the line beside people." />
+  <div className="mt-6">
+    <Roles
+      items={[
+        ["line-gray", "Outline on cards and fields.", "Figma"],
+        ["header-blue", "The bar with the app name.", "Figma"],
+        ["orange-rule", "The line above the footer.", "Figma"],
+        ["orange-mark", "Orange in earlier screens. No component uses it.", "Figma"],
+      ]}
+    />
+  </div>
+</Section>
+
+<Section title="From the 2024 screens" intro="Buttons and links used blue 700 before they moved to petrol. It's here for reference.">
+  <Ramp family="blue" label="Blue" />
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Colors" />
+</Page>
