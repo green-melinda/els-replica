@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Code, Hero, NextPage, Page, Section } from "../docs/blocks";
+import { AppHeader } from "../app-chrome/app-header";
+import { LogoPlaceholder } from "../app-chrome/parts";
+
+<Meta title="Design System/Foundations/Logos" />
+
+<Page>
+<Hero group="Foundations" title="Logos">This repo has no logos. The Figma screens show Elsevier and RELX marks, and those belong to them.</Hero>
+
+<Section title="Where a logo goes" intro="The app header has a white row for one, up to 48px tall. The footer fits one up to 80px tall.">
+  <div className="border border-border">
+    <AppHeader appName="Check Integrity" href="#" logo={<LogoPlaceholder />} />
+  </div>
+  <p className="mt-4">Pass your own with the <Code>logo</Code> setting. Leave it out and the white row goes away.</p>
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Spacing" />
+</Page>

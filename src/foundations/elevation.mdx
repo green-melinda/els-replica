@@ -1,0 +1,18 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Hero, NextPage, Page, Section, Shapes } from "../docs/blocks";
+
+<Meta title="Design System/Foundations/Elevation" />
+
+<Page>
+<Hero group="Foundations" title="Elevation">Most things are flat and use an outline. A shadow means something is floating above the page and will go away.</Hero>
+
+<Section title="Levels">
+  <Shapes items={[
+    { name: "Flat", token: "border", className: "rounded-md border border-border-strong", use: "Cards, fields and tables." },
+    { name: "Medium", token: "shadow-medium", className: "shadow-medium", use: "Menus and popovers." },
+    { name: "High", token: "shadow-high", className: "shadow-high", use: "Dialogs and side panels." },
+  ]} />
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Breakpoints" />
+</Page>

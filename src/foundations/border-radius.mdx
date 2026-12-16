@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Hero, NextPage, Page, Section, Shapes } from "../docs/blocks";
+
+<Meta title="Design System/Foundations/Border radius" />
+
+<Page>
+<Hero group="Foundations" title="Border radius">Things people press or type in are square. Things they read have a small curve.</Hero>
+
+<Section title="Corners">
+  <Shapes items={[
+    { name: "Square", token: "rounded-control", className: "rounded-control border border-border-strong", use: "Buttons, fields, checkboxes and dialogs." },
+    { name: "4px", token: "rounded-md", className: "rounded-md border border-border-strong", use: "Cards, badges and alerts." },
+    { name: "Round", token: "rounded-pill", className: "rounded-pill border border-border-strong", use: "Counts and avatars." },
+  ]} />
+</Section>
+
+<Section title="Line width">
+  <Shapes items={[
+    { name: "1px", token: "--line-width", className: "border border-border-strong", use: "Cards, fields and dividers." },
+    { name: "2px", token: "--line-width-strong", className: "border-2 border-primary", use: "Outlined buttons, checkboxes, and open or wrong fields." },
+  ]} />
+</Section>
+
+<NextPage all="Design System/Foundations" next="Design System/Foundations/Elevation" />
+</Page>

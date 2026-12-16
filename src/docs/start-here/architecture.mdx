@@ -1,0 +1,57 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Code, DocLink, Hero, Page, Section, Table } from "../blocks";
+
+<Meta title="Start Here/Architecture" />
+
+<Page>
+<Hero group="Start here" title="Architecture">What runs this, where things live, and the rules for adding to it.</Hero>
+
+<Section title="Where to go">
+  <Table
+    head={["If you need to", "Go to", "Reuse"]}
+    rows={[
+      ["Change a color, size or speed", <Code>src/styles/tokens.css</Code>, "An existing role, before adding a new one"],
+      ["Build a page", <Code>src/app-chrome</Code>, <DocLink to="Design System/App Chrome/App shell">App shell</DocLink>],
+      ["Add a component", <Code>src/components/ui</Code>, <>The shared classes in <Code>src/lib/styles.ts</Code></>],
+      ["Add a field", <Code>src/components/ui</Code>, <><Code>field.tsx</Code>, for the label, help and error</>],
+      ["Use an icon", <Code>src/components/ui/icons.tsx</Code>, <DocLink to="Design System/Foundations/Icons">The icon that already has that meaning</DocLink>],
+      ["Click through working screens", <Code>prototype</Code>, <>Run <Code>npm run prototype</Code>, then open localhost:6008</>],
+      ["List a component on the overview", <Code>src/docs/catalog.ts</Code>, ""],
+      ["Change the sidebar order", <Code>.storybook/main.ts</Code>, ""],
+    ]}
+  />
+</Section>
+
+<Section title="How a color reaches a component">
+  <ol className="list-decimal pl-6">
+    <li>The palette holds raw values, like <Code>--petrol-800</Code>.</li>
+    <li>A role gives a value a job, like <Code>--primary</Code>.</li>
+    <li>A component uses the role and never the palette.</li>
+  </ol>
+  <p className="mt-4 max-w-160">To change the main color everywhere, point <Code>--primary</Code> at something else.</p>
+</Section>
+
+<Section title="Rules">
+  <ul className="list-disc pl-6">
+    <li>Components use roles, never hex codes.</li>
+    <li>Every field has a visible label. Hints go below the field, not inside it.</li>
+    <li>Color never carries meaning alone. Say it in words too.</li>
+    <li>Spacing uses steps of 4px.</li>
+    <li>Every component has a story file next to it.</li>
+    <li>Examples use made-up people, papers and journals.</li>
+  </ul>
+</Section>
+
+<Section title="What runs it" intro="Graphene is built in React too, and so is Tensegrity, so parts can move between them with small edits.">
+  <Table
+    head={["Tool", "Job"]}
+    rows={[
+      ["React", "Draws the components"],
+      ["Radix", "Handles keyboard control, focus and screen readers for the hard parts, like dialogs, selects and tabs"],
+      ["Tailwind", "Styles components using the tokens"],
+      ["Vite", "Builds the code and reloads the page as you edit"],
+      ["Storybook", "Shows and documents all of it"],
+    ]}
+  />
+</Section>
+</Page>
