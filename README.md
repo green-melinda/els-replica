@@ -159,7 +159,7 @@ Follow these rules:
 
 Every push to `main` runs [the publish workflow](.github/workflows/pages.yml). It checks types, builds the prototype and Storybook, and puts both on GitHub Pages. If a step fails, the live version stays as it was.
 
-Pages has to be turned on once per repo: in **Settings**, then **Pages**, set the source to **GitHub Actions**.
+Keep the `gh-pages` branch, even though the workflow doesn't update it. Pushing that branch is what turned Pages on for this repo, and deleting it can take the site down.
 
 ## Accessibility
 
