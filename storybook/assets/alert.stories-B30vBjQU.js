@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-DbQu2MAR.js";import{i,n as a}from"./icons-BPwCXyFz.js";import{n as o,t as s}from"./alert-D5LZDxVA.js";var c,l,u,d,f,p,m,h,g;function _(){return(_=e((()=>{n(),o(),a(),c=t(),l=i.multiple,u=r.meta({title:`Design System/Components/Feedback and status/Alert`,component:s,tags:[`autodocs`],args:{title:`3 more citations compared to the last revision`},argTypes:{tone:{control:`select`,options:[`info`,`success`,`warning`,`error`]},icon:{control:!1}}}),d=u.story(),f=u.story({args:{title:`Multiple and/or resurfaced signals`,icon:(0,c.jsx)(l,{"aria-hidden":!0}),children:`This submission may contain multiple integrity issues.`,onDismiss:()=>{}}}),p=u.story({args:{tone:`info`,title:`Another screener has this submission`}}),m=u.story({args:{tone:`success`,title:`Recommendation sent to editor`}}),h=u.story({args:{tone:`error`,title:`Your note wasn't saved`,children:`Check your connection and try again.`}}),g=[`Warning`,`MultipleSignals`,`Info`,`Success`,`Error`],d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story()`,...d.input.parameters?.docs?.source}}},f.input.parameters={...f.input.parameters,docs:{...f.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    title: "Multiple and/or resurfaced signals",
+    icon: <Multiple aria-hidden />,
+    children: "This submission may contain multiple integrity issues.",
+    onDismiss: () => {},
+  },
+})`,...f.input.parameters?.docs?.source},description:{story:`From the top of a submission page.`,...f.input.parameters?.docs?.description}}},p.input.parameters={...p.input.parameters,docs:{...p.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: { tone: "info", title: "Another screener has this submission" },
+})`,...p.input.parameters?.docs?.source}}},m.input.parameters={...m.input.parameters,docs:{...m.input.parameters?.docs,source:{originalSource:`meta.story({ args: { tone: "success", title: "Recommendation sent to editor" } })`,...m.input.parameters?.docs?.source}}},h.input.parameters={...h.input.parameters,docs:{...h.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: { tone: "error", title: "Your note wasn't saved", children: "Check your connection and try again." },
+})`,...h.input.parameters?.docs?.source}}}})))()}_();export{h as Error,p as Info,f as MultipleSignals,m as Success,d as Warning,g as __namedExportsOrder};

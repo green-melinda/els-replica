@@ -1,0 +1,2682 @@
+{
+  "v": 0,
+  "components": {
+    "design-system-components-actions-button": {
+      "id": "design-system-components-actions-button",
+      "path": "./src/components/ui/button.stories.tsx",
+      "name": "Button",
+      "description": "Starts an action, like \"Complete screening\". Say what happens in the label.\nFor moving to another page, use Link.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Starts an action, like \"Complete screening\". Say what happens in the label.\nFor moving to another page, use Link.",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "src/components/ui/button.tsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "variant": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"primary\" | \"secondary\" | \"destructive\" | \"text\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"primary\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"secondary\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"destructive\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"text\""
+                }
+              ]
+            },
+            "description": "Use one primary button per screen or dialog.",
+            "defaultValue": {
+              "value": "\"primary\"",
+              "computed": false
+            }
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"sm\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"md\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"lg\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Height: sm 28px, md 32px, lg 40px, xl 56px. The screens use md almost everywhere.",
+            "defaultValue": {
+              "value": "\"md\"",
+              "computed": false
+            }
+          },
+          "asChild": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Render the child element, such as a link, with button styling.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-actions-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button>Mark as complete</Button>;"
+        },
+        {
+          "id": "design-system-components-actions-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button>\n    <>\n      <Check aria-hidden /> Mark as complete\n    </>\n  </Button>\n);",
+          "warning": "Incomplete snippet: `Check` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-actions-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Unassign</Button>;"
+        },
+        {
+          "id": "design-system-components-actions-button--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <Button variant=\"destructive\">\n    Reject submission\n  </Button>\n);"
+        },
+        {
+          "id": "design-system-components-actions-button--text",
+          "name": "Text",
+          "snippet": "const Text = () => <Button variant=\"text\">Continue screening</Button>;"
+        },
+        {
+          "id": "design-system-components-actions-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Mark as complete</Button>;",
+          "description": "Figma uses white text on this gray. This version uses dark gray, so people can read it."
+        },
+        {
+          "id": "design-system-components-actions-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex flex-wrap items-center gap-4\">\n    <Button size=\"sm\">Small</Button>\n    <Button size=\"md\">Medium</Button>\n    <Button size=\"lg\">Large</Button>\n    <Button size=\"xl\">Extra large</Button>\n  </div>\n);"
+        },
+        {
+          "id": "design-system-components-actions-button--pair",
+          "name": "Pair",
+          "snippet": "const Pair = () => (\n  <div className=\"flex gap-2\">\n    <Button variant=\"secondary\">Unassign</Button>\n    <Button>\n      <Plus aria-hidden /> Start screening\n    </Button>\n  </div>\n);",
+          "description": "The pair from the submission page. The main action goes on the right."
+        }
+      ],
+      "import": "import { Button } from './button';"
+    },
+    "design-system-components-actions-dialog": {
+      "id": "design-system-components-actions-dialog",
+      "path": "./src/components/ui/dialog.stories.tsx",
+      "name": "DialogContent",
+      "description": "Asks someone to finish a task before going back to the page. It keeps\nkeyboard focus inside until it closes, and Escape closes it. For a short\nconfirmation next to a button, use Popover.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Asks someone to finish a task before going back to the page. It keeps\nkeyboard focus inside until it closes, and Escape closes it. For a short\nconfirmation next to a button, use Popover.",
+        "methods": [],
+        "displayName": "DialogContent",
+        "definedInFile": "src/components/ui/dialog.tsx",
+        "actualName": "DialogContent",
+        "exportName": "DialogContent",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "A question or a plain statement of the task."
+          },
+          "description": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "One line about what happens next."
+          },
+          "footer": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Buttons. Put the main action last, on the right."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-actions-dialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Dialog>\n  <DialogTrigger asChild>\n    <Button variant=\"secondary\">Return to queue</Button>\n  </DialogTrigger>\n  <DialogContent\n    title=\"Return this submission to the queue?\"\n    description=\"Another screener can pick it up. Your notes stay with it.\"\n    footer={\n      <>\n        <DialogClose asChild>\n          <Button variant=\"text\">Keep screening</Button>\n        </DialogClose>\n        <DialogClose asChild>\n          <Button>Return to queue</Button>\n        </DialogClose>\n      </>\n    }\n  />\n</Dialog>;"
+        },
+        {
+          "id": "design-system-components-actions-dialog--complete-screening",
+          "name": "Complete Screening",
+          "snippet": "const CompleteScreening = () => (\n  <Dialog>\n    <DialogTrigger asChild>\n      <Button>\n        <Check aria-hidden /> Complete screening\n      </Button>\n    </DialogTrigger>\n    <DialogContent\n      title=\"Have you finished screening this submission?\"\n      description=\"You can still access this information for 30 days post-screening.\"\n      footer={\n        <>\n          <DialogClose asChild>\n            <Button variant=\"text\">Continue screening</Button>\n          </DialogClose>\n          <DialogClose asChild>\n            <Button>\n              <Check aria-hidden /> Mark as complete\n            </Button>\n          </DialogClose>\n        </>\n      }\n    >\n      <div className=\"grid gap-4\">\n        <Select label=\"Recommendation\" options={actions} />\n        <div className=\"grid justify-items-end gap-2\">\n          <Select labelPosition=\"beside\" size=\"sm\" label=\"Authorship changes\" options={actions} />\n          <Select labelPosition=\"beside\" size=\"sm\" label=\"Editor is author\" options={actions} />\n          <Select labelPosition=\"beside\" size=\"sm\" label=\"Citations to reviewer\" options={actions} />\n        </div>\n        <TextArea\n          label=\"Rationale for recommendation\"\n          helper=\"Notes may not exceed 500 characters.\"\n          limit={500}\n        />\n      </div>\n    </DialogContent>\n  </Dialog>\n);",
+          "description": "From the March 2025 screens. Each signal gets its own decision, then one overall recommendation."
+        }
+      ],
+      "import": "import { Button } from './button';\nimport { Dialog, DialogClose, DialogContent, DialogTrigger } from './dialog';\nimport { Select } from './select';\nimport { TextArea } from './text-area';"
+    },
+    "design-system-components-actions-icon-button": {
+      "id": "design-system-components-actions-icon-button",
+      "path": "./src/components/ui/icon-button.stories.tsx",
+      "name": "IconButton",
+      "description": "A button with only an icon. The screens use it for closing things.\nIf the icon isn't obvious, use a Button with text.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "A button with only an icon. The screens use it for closing things.\nIf the icon isn't obvious, use a Button with text.",
+        "methods": [],
+        "displayName": "IconButton",
+        "definedInFile": "src/components/ui/icon-button.tsx",
+        "actualName": "IconButton",
+        "exportName": "IconButton",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "What the button does. Screen readers announce it, since there's no visible text."
+          },
+          "icon": {
+            "required": true,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "The icon to show."
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"md\" | \"lg\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"md\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "The whole button is 32px for md and 48px for lg.",
+            "defaultValue": {
+              "value": "\"md\"",
+              "computed": false
+            }
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-actions-icon-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <IconButton label=\"Close\" icon={<Close />} />;",
+          "warning": "Incomplete snippet: `Close` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-actions-icon-button--large",
+          "name": "Large",
+          "snippet": "const Large = () => <IconButton label=\"Close\" icon={<Close />} size=\"lg\" />;",
+          "warning": "Incomplete snippet: `Close` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-actions-icon-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <IconButton label=\"Close\" icon={<Close />} disabled />;",
+          "warning": "Incomplete snippet: `Close` could not be resolved statically."
+        }
+      ],
+      "import": "import { IconButton } from './icon-button';"
+    },
+    "design-system-components-actions-link": {
+      "id": "design-system-components-actions-link",
+      "path": "./src/components/ui/link.stories.tsx",
+      "name": "Link",
+      "description": "Goes to another page or place. For starting an action, use Button.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Goes to another page or place. For starting an action, use Button.",
+        "methods": [],
+        "displayName": "Link",
+        "definedInFile": "src/components/ui/link.tsx",
+        "actualName": "Link",
+        "exportName": "Link",
+        "props": {
+          "variant": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"default\" | \"subtle\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"default\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"subtle\""
+                }
+              ]
+            },
+            "description": "default is blue. subtle is dark and underlined, for titles and email addresses.",
+            "defaultValue": {
+              "value": "\"default\"",
+              "computed": false
+            }
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"sm\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"md\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Matches the text around it: sm 14px, md 16px, lg 20px.",
+            "defaultValue": {
+              "value": "\"md\"",
+              "computed": false
+            }
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "An icon before the text, like the back arrow."
+          },
+          "external": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Opens a new tab, shows an arrow and tells screen readers about it.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "asChild": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Render the child element with link styling, for a router's own link.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-actions-link--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Link href=\"#\">Journal of Feline Studies</Link>;"
+        },
+        {
+          "id": "design-system-components-actions-link--subtle",
+          "name": "Subtle",
+          "snippet": "const Subtle = () => (\n  <Link href=\"#\" variant=\"subtle\">\n    reviewer@example.edu\n  </Link>\n);"
+        },
+        {
+          "id": "design-system-components-actions-link--back-link",
+          "name": "Back Link",
+          "snippet": "const BackLink = () => (\n  <Link href=\"#\" variant=\"subtle\" icon={<Back aria-hidden />}>\n    Back to dashboard\n  </Link>\n);",
+          "warning": "Incomplete snippet: `Back` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-actions-link--external",
+          "name": "External",
+          "snippet": "const External = () => (\n  <Link href=\"#\" external size=\"lg\" className=\"font-bold\">\n    Check reference list\n  </Link>\n);"
+        }
+      ],
+      "import": "import { Link } from './link';"
+    },
+    "design-system-components-actions-popover": {
+      "id": "design-system-components-actions-popover",
+      "path": "./src/components/ui/popover.stories.tsx",
+      "name": "PopoverContent",
+      "description": "A small panel attached to the button that opened it. The 2024 screens use it\nto confirm a finished screening. If it needs form fields, use Dialog.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "A small panel attached to the button that opened it. The 2024 screens use it\nto confirm a finished screening. If it needs form fields, use Dialog.",
+        "methods": [],
+        "displayName": "PopoverContent",
+        "definedInFile": "src/components/ui/popover.tsx",
+        "actualName": "PopoverContent",
+        "exportName": "PopoverContent",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "A short question or label."
+          },
+          "actions": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Buttons, with the main one first."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-actions-popover--confirm",
+          "name": "Confirm",
+          "snippet": "const Confirm = () => <Popover>\n  <PopoverTrigger asChild>\n    <Button>Complete screening</Button>\n  </PopoverTrigger>\n  <PopoverContent\n    align=\"start\"\n    title=\"Have you finished screening this submission?\"\n    actions={\n      <>\n        <PopoverClose asChild>\n          <Button>\n            <Check aria-hidden /> Confirm as complete\n          </Button>\n        </PopoverClose>\n        <PopoverClose asChild>\n          <Button variant=\"text\">Keep screening</Button>\n        </PopoverClose>\n      </>\n    }\n  >\n    You can still access this information for 30 days post-screening. If another signal occurs,\n    it will be returned to the queue for further screening.\n  </PopoverContent>\n</Popover>;"
+        }
+      ],
+      "import": "import { Button } from './button';\nimport { Popover, PopoverClose, PopoverContent, PopoverTrigger } from './popover';"
+    },
+    "design-system-components-actions-side-panel": {
+      "id": "design-system-components-actions-side-panel",
+      "path": "./src/components/ui/side-panel.stories.tsx",
+      "name": "SidePanelContent",
+      "description": "Shows more about one item without leaving the page. It opens from the right\nat 448px wide. The screens use it for reviewer details.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Shows more about one item without leaving the page. It opens from the right\nat 448px wide. The screens use it for reviewer details.",
+        "methods": [],
+        "displayName": "SidePanelContent",
+        "definedInFile": "src/components/ui/side-panel.tsx",
+        "actualName": "SidePanelContent",
+        "exportName": "SidePanelContent",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "What the panel is about."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-actions-side-panel--reviewer-information",
+          "name": "Reviewer Information",
+          "snippet": "const ReviewerInformation = () => <SidePanel>\n  <SidePanelTrigger asChild>\n    <Button variant=\"secondary\">View reviewer</Button>\n  </SidePanelTrigger>\n  <SidePanelContent title=\"Reviewer information\">\n    <div className=\"grid gap-8\">\n      <div className=\"grid gap-2\">\n        <h3 className=\"text-lg\">Dr. Robin Castellan</h3>\n        <p>Department of Domestic Feline Evolution, Northfield University</p>\n        <Link href=\"mailto:rcastellan@example.edu\" icon={<Email aria-hidden />}>\n          rcastellan@example.edu\n        </Link>\n      </div>\n      <section className=\"border-l-(length:--line-width-strong) border-border-error pl-4\">\n        <h3 className=\"text-lg\">About this review</h3>\n        <p className=\"mt-1 mb-4 flex gap-2 text-alert-text\">\n          <AlertIcon aria-hidden className=\"size-5 shrink-0\" />\n          This review was completed in 1 hour, 32 minutes\n        </p>\n        <KeyValueList\n          size=\"sm\"\n          items={[\n            { label: \"Accepted invitation\", value: \"2 March 2024 at 8:15 GMT\" },\n            { label: \"Review submitted\", value: \"2 March 2024 at 9:47 GMT\" },\n            { label: \"Recommendation\", value: \"Accept with no revision\" },\n          ]}\n        />\n      </section>\n      <section className=\"border-l-(length:--line-width-strong) border-rule pl-4\">\n        <h3 className=\"mb-2 text-lg\">Reviewer stats</h3>\n        <KeyValueList\n          size=\"sm\"\n          items={[\n            { label: \"Active since\", value: \"23 May 2018\" },\n            { label: \"Reviews in progress\", value: \"32\" },\n            { label: \"Completed reviews\", value: \"100\" },\n            { label: \"Average turnaround\", value: \"3 days, 6 hours\" },\n          ]}\n        />\n      </section>\n    </div>\n  </SidePanelContent>\n</SidePanel>;",
+          "description": "From the November 2024 screens. The red text says why the review looks odd."
+        }
+      ],
+      "import": "import { Button } from './button';\nimport { KeyValueList } from './key-value-list';\nimport { Link } from './link';\nimport { SidePanel, SidePanelContent, SidePanelTrigger } from './side-panel';"
+    },
+    "design-system-components-navigation-load-more": {
+      "id": "design-system-components-navigation-load-more",
+      "path": "./src/components/ui/load-more.stories.tsx",
+      "name": "LoadMore",
+      "description": "Ends a long list and lets people choose to see more, instead of loading\nforever as they scroll. It says how far through the list they are. The\nbutton goes away when everything is on the page.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Ends a long list and lets people choose to see more, instead of loading\nforever as they scroll. It says how far through the list they are. The\nbutton goes away when everything is on the page.",
+        "methods": [],
+        "displayName": "LoadMore",
+        "definedInFile": "src/components/ui/load-more.tsx",
+        "actualName": "LoadMore",
+        "exportName": "LoadMore",
+        "props": {
+          "shown": {
+            "required": true,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "How many items are on the page now."
+          },
+          "total": {
+            "required": true,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "How many items there are in all."
+          },
+          "noun": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The plural name of the items, like \"submissions\"."
+          },
+          "onLoadMore": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Runs when someone asks for more."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-navigation-load-more--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [shown, setShown] = React.useState(args.shown);\n  return (\n    <LoadMore\n      total={146} noun=\"submissions\"\n      shown={shown}\n      onLoadMore={() => setShown(Math.min(shown + 25, args.total))}\n    />\n  );\n};"
+        },
+        {
+          "id": "design-system-components-navigation-load-more--everything-shown",
+          "name": "Everything Shown",
+          "snippet": "const EverythingShown = () => (\n  <LoadMore shown={146} total={146} noun=\"submissions\" />\n);"
+        }
+      ],
+      "import": "import { LoadMore } from './load-more';"
+    },
+    "design-system-components-navigation-search-field": {
+      "id": "design-system-components-navigation-search-field",
+      "path": "./src/components/ui/search-field.stories.tsx",
+      "name": "SearchField",
+      "description": "Finds submissions, journals or citations by text. Say what it searches in the\nlabel, and put hints about what to type in the helper text.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Finds submissions, journals or citations by text. Say what it searches in the\nlabel, and put hints about what to type in the helper text.",
+        "methods": [],
+        "displayName": "SearchField",
+        "definedInFile": "src/components/ui/search-field.tsx",
+        "actualName": "SearchField",
+        "exportName": "SearchField",
+        "props": {
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"md\" | \"lg\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"md\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Height is 32px for md and 48px for lg.",
+            "defaultValue": {
+              "value": "\"md\"",
+              "computed": false
+            }
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-navigation-search-field--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SearchField label=\"Search for submission\" />;"
+        },
+        {
+          "id": "design-system-components-navigation-search-field--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <SearchField\n    label=\"Search citations\"\n    size=\"lg\"\n    helper=\"Try an author, editor, reviewer or journal.\"\n  />\n);",
+          "description": "Figma puts this hint inside the field, where it disappears as soon as someone types."
+        }
+      ],
+      "import": "import { SearchField } from './search-field';"
+    },
+    "design-system-components-navigation-tabs": {
+      "id": "design-system-components-navigation-tabs",
+      "path": "./src/components/ui/tabs.stories.tsx",
+      "name": "Tabs",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "TabsList",
+        "definedInFile": "src/components/ui/tabs.tsx",
+        "actualName": "TabsList",
+        "exportName": "TabsList",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Names the group for screen readers, like \"Revisions\"."
+          }
+        }
+      },
+      "subcomponents": {
+        "Tab": {
+          "name": "Tab",
+          "path": "./src/components/ui/tabs.tsx",
+          "import": "import { Tab } from './tabs';",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "Tab",
+            "definedInFile": "src/components/ui/tabs.tsx",
+            "actualName": "Tab",
+            "exportName": "Tab",
+            "props": {
+              "count": {
+                "required": false,
+                "tsType": {
+                  "name": "number"
+                },
+                "description": "How many items are in this tab."
+              }
+            }
+          }
+        },
+        "TabsList": {
+          "name": "TabsList",
+          "path": "./src/components/ui/tabs.tsx",
+          "import": "import { TabsList } from './tabs';",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "TabsList",
+            "definedInFile": "src/components/ui/tabs.tsx",
+            "actualName": "TabsList",
+            "exportName": "TabsList",
+            "props": {
+              "label": {
+                "required": true,
+                "tsType": {
+                  "name": "string"
+                },
+                "description": "Names the group for screen readers, like \"Revisions\"."
+              }
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-navigation-tabs--revisions",
+          "name": "Revisions",
+          "snippet": "const Revisions = () => <Tabs defaultValue=\"r2\">\n  <TabsList label=\"Revisions\">\n    <Tab value=\"r2\" count={29}>R2</Tab>\n    <Tab value=\"r1\" count={20}>R1</Tab>\n    <Tab value=\"r0\" count={18}>R0</Tab>\n  </TabsList>\n  <TabsContent value=\"r2\" className=\"py-4\">29 citations in revision 2.</TabsContent>\n  <TabsContent value=\"r1\" className=\"py-4\">20 citations in revision 1.</TabsContent>\n  <TabsContent value=\"r0\" className=\"py-4\">18 citations in the first version.</TabsContent>\n</Tabs>;"
+        }
+      ],
+      "import": "import { Tab, Tabs, TabsContent, TabsList } from './tabs';"
+    },
+    "design-system-components-forms-checkbox": {
+      "id": "design-system-components-forms-checkbox",
+      "path": "./src/components/ui/checkbox.stories.tsx",
+      "name": "Checkbox",
+      "description": "Turns one option on or off. In filters, people can pick as many as they like.\nThe outline is darker than in Figma so it's easier to see.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Turns one option on or off. In filters, people can pick as many as they like.\nThe outline is darker than in Figma so it's easier to see.",
+        "methods": [],
+        "displayName": "Checkbox",
+        "definedInFile": "src/components/ui/checkbox.tsx",
+        "actualName": "Checkbox",
+        "exportName": "Checkbox",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Visible label. Every checkbox needs one."
+          },
+          "count": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Number of results, shown at the end of a filter row."
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "An icon before the label, like a signal type."
+          },
+          "strong": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Makes the row bold. The reference list uses it for reviewers and editors.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-forms-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Checkbox label=\"Needs review\" />;"
+        },
+        {
+          "id": "design-system-components-forms-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => <Checkbox label=\"Needs review\" defaultChecked />;"
+        },
+        {
+          "id": "design-system-components-forms-checkbox--with-count",
+          "name": "With Count",
+          "snippet": "const WithCount = () => <Checkbox label=\"Needs review\" count={8} />;"
+        },
+        {
+          "id": "design-system-components-forms-checkbox--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Checkbox label=\"Reviewers\" icon={<Reviewers aria-hidden />} count={3} />\n);",
+          "warning": "Incomplete snippet: `Reviewers` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-forms-checkbox--strong",
+          "name": "Strong",
+          "snippet": "const Strong = () => (\n  <Checkbox\n    label=\"Robin Castellan\"\n    icon={<Reviewers aria-hidden />}\n    count={12}\n    strong\n  />\n);",
+          "description": "Marks a reviewer in the list of cited authors.",
+          "warning": "Incomplete snippet: `Reviewers` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-forms-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Checkbox label=\"Needs review\" disabled />;"
+        }
+      ],
+      "import": "import { Checkbox } from './checkbox';"
+    },
+    "design-system-components-forms-filter-group": {
+      "id": "design-system-components-forms-filter-group",
+      "path": "./src/components/ui/filter-group.stories.tsx",
+      "name": "FilterGroup",
+      "description": "One section of the filter sidebar. Each option shows how many results it\nhas. \"Clear\" appears once something is on.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "One section of the filter sidebar. Each option shows how many results it\nhas. \"Clear\" appears once something is on.",
+        "methods": [],
+        "displayName": "FilterGroup",
+        "definedInFile": "src/components/ui/filter-group.tsx",
+        "actualName": "FilterGroup",
+        "exportName": "FilterGroup",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Names the group, like \"Status\"."
+          },
+          "options": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "FilterOption"
+                }
+              ],
+              "raw": "FilterOption[]"
+            },
+            "description": "The options, with how many results each one has."
+          },
+          "value": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": "The values that are on, when the page controls them."
+          },
+          "defaultValue": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": "The values that start on.",
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            }
+          },
+          "onValueChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(value: string[]) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "Array",
+                      "elements": [
+                        {
+                          "name": "string"
+                        }
+                      ],
+                      "raw": "string[]"
+                    },
+                    "name": "value"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Runs with every value that's on after a change."
+          },
+          "limit": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Shows this many options, then a \"View all\" button."
+          },
+          "searchLabel": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Adds a search field with this label. Use it for long lists, like journals."
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-forms-filter-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FilterGroup\n    title=\"Status\"\n    options={[\n      { value: \"needs\", label: \"Needs review\", count: 8 },\n      { value: \"progress\", label: \"In progress\", count: 2 },\n      { value: \"complete\", label: \"Screening complete\", count: 4 },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-filter-group--with-selection",
+          "name": "With Selection",
+          "snippet": "const WithSelection = () => (\n  <FilterGroup\n    title=\"Status\"\n    options={[\n      { value: \"needs\", label: \"Needs review\", count: 8 },\n      { value: \"progress\", label: \"In progress\", count: 2 },\n      { value: \"complete\", label: \"Screening complete\", count: 4 },\n    ]}\n    defaultValue={[\"needs\"]}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-filter-group--signals",
+          "name": "Signals",
+          "snippet": "const Signals = () => (\n  <FilterGroup\n    title=\"Signals\"\n    options={[\n      { value: \"authors\", label: \"Authors\", count: 1, icon: <Authors aria-hidden /> },\n      { value: \"reviewers\", label: \"Reviewers\", count: 3, icon: <Reviewers aria-hidden /> },\n      { value: \"multiple\", label: \"Multiple or resurfaced\", count: 2, icon: <Multiple aria-hidden /> },\n    ]}\n  />\n);",
+          "warning": "Incomplete snippet: `Authors`, `Reviewers`, `Multiple` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-forms-filter-group--with-search",
+          "name": "With Search",
+          "snippet": "const WithSearch = () => (\n  <FilterGroup\n    title=\"Journals\"\n    options={[\n      { value: \"afs\", label: \"Annals of Feline Studies\", count: 121 },\n      { value: \"bse\", label: \"Bread Science and Engineering\", count: 104 },\n      { value: \"cpb\", label: \"Cloud Pattern Bulletin\", count: 28 },\n      { value: \"jss\", label: \"Journal of Sandwich Structure\", count: 533 },\n      { value: \"lrc\", label: \"Lunar Resource Currents\", count: 5 },\n      { value: \"tem\", label: \"Tidepool Ecology Methods\", count: 12 },\n    ]}\n    searchLabel=\"Search journals\"\n    limit={4}\n  />\n);"
+        }
+      ],
+      "import": "import { FilterGroup } from './filter-group';"
+    },
+    "design-system-components-forms-select": {
+      "id": "design-system-components-forms-select",
+      "path": "./src/components/ui/select.stories.tsx",
+      "name": "Select",
+      "description": "Picks one option from a list. For four options or fewer, radio buttons are\noften quicker, since people can see every choice.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Picks one option from a list. For four options or fewer, radio buttons are\noften quicker, since people can see every choice.",
+        "methods": [],
+        "displayName": "Select",
+        "definedInFile": "src/components/ui/select.tsx",
+        "actualName": "Select",
+        "exportName": "Select",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Visible label. Every field needs one."
+          },
+          "helper": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Extra help, shown below the field."
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Says what went wrong and how to fix it. Replaces the helper text."
+          },
+          "options": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "SelectOption"
+                }
+              ],
+              "raw": "SelectOption[]"
+            },
+            "description": "The choices, in the order people will look for them."
+          },
+          "labelPosition": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"above\" | \"beside\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"above\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"beside\""
+                }
+              ]
+            },
+            "description": "Puts the label above the field, or beside it for short fields like \"Sort by\".",
+            "defaultValue": {
+              "value": "\"above\"",
+              "computed": false
+            }
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"sm\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"md\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"lg\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Height: sm 28px, md 32px, lg 40px, xl 48px.",
+            "defaultValue": {
+              "value": "\"lg\"",
+              "computed": false
+            }
+          },
+          "value": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The chosen value, when the page controls it."
+          },
+          "defaultValue": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The value to start with."
+          },
+          "onValueChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(value: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "value"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Runs with the new value when someone picks an option."
+          },
+          "disabled": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "required": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "name": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-forms-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Select\n    label=\"Recommendation\"\n    options={[\n      { value: \"none\", label: \"No action needed\" },\n      { value: \"author\", label: \"Send back to author\" },\n      { value: \"reject\", label: \"Recommend rejection\" },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-select--filled",
+          "name": "Filled",
+          "snippet": "const Filled = () => (\n  <Select\n    label=\"Recommendation\"\n    options={[\n      { value: \"none\", label: \"No action needed\" },\n      { value: \"author\", label: \"Send back to author\" },\n      { value: \"reject\", label: \"Recommend rejection\" },\n    ]}\n    defaultValue=\"author\"\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-select--label-beside",
+          "name": "Label Beside",
+          "snippet": "const LabelBeside = () => (\n  <Select\n    label=\"Sort by\"\n    options={[\n      { value: \"oldest\", label: \"Oldest to newest\" },\n      { value: \"newest\", label: \"Newest to oldest\" },\n    ]}\n    labelPosition=\"beside\"\n    defaultValue=\"oldest\"\n    className=\"max-w-80\"\n  />\n);",
+          "description": "The dashboard's sort control."
+        },
+        {
+          "id": "design-system-components-forms-select--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <Select\n    label=\"Authorship changes\"\n    options={[\n      { value: \"none\", label: \"No action needed\" },\n      { value: \"author\", label: \"Send back to author\" },\n      { value: \"reject\", label: \"Recommend rejection\" },\n    ]}\n    size=\"sm\"\n    labelPosition=\"beside\"\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-select--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <Select\n    label=\"Recommendation\"\n    options={[\n      { value: \"none\", label: \"No action needed\" },\n      { value: \"author\", label: \"Send back to author\" },\n      { value: \"reject\", label: \"Recommend rejection\" },\n    ]}\n    error=\"Choose a recommendation to finish.\"\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Select\n    label=\"Recommendation\"\n    options={[\n      { value: \"none\", label: \"No action needed\" },\n      { value: \"author\", label: \"Send back to author\" },\n      { value: \"reject\", label: \"Recommend rejection\" },\n    ]}\n    disabled\n  />\n);"
+        }
+      ],
+      "import": "import { Select } from './select';"
+    },
+    "design-system-components-forms-text-area": {
+      "id": "design-system-components-forms-text-area",
+      "path": "./src/components/ui/text-area.stories.tsx",
+      "name": "TextArea",
+      "description": "For text longer than a line, like a note or the reason behind a decision.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "For text longer than a line, like a note or the reason behind a decision.",
+        "methods": [],
+        "displayName": "TextArea",
+        "definedInFile": "src/components/ui/text-area.tsx",
+        "actualName": "TextArea",
+        "exportName": "TextArea",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Visible label. Every field needs one."
+          },
+          "helper": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Extra help, shown below the field."
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Says what went wrong and how to fix it. Replaces the helper text."
+          },
+          "limit": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Shows a character count. People can type or paste past the limit and then\nedit down, so nothing they wrote gets cut off."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-forms-text-area--default",
+          "name": "Default",
+          "snippet": "const Default = () => <TextArea label=\"Rationale for recommendation\" />;"
+        },
+        {
+          "id": "design-system-components-forms-text-area--with-limit",
+          "name": "With Limit",
+          "snippet": "const WithLimit = () => (\n  <TextArea\n    label=\"Rationale for recommendation\"\n    limit={500}\n    helper=\"Notes may not exceed 500 characters.\"\n  />\n);"
+        },
+        {
+          "id": "design-system-components-forms-text-area--over-the-limit",
+          "name": "Over The Limit",
+          "snippet": "const OverTheLimit = () => (\n  <TextArea\n    label=\"Rationale for recommendation\"\n    limit={120}\n    helper=\"Notes may not exceed 120 characters.\"\n    defaultValue=\"Two authors were added in revision 2 with no explanation, and both share an address with the reviewer. Please ask the editor to check.\"\n  />\n);",
+          "description": "Figma's rule: let people go over, show the count in red, and keep the text so they can edit it."
+        },
+        {
+          "id": "design-system-components-forms-text-area--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <TextArea label=\"Rationale for recommendation\" disabled />\n);"
+        }
+      ],
+      "import": "import { TextArea } from './text-area';"
+    },
+    "design-system-components-feedback-and-status-alert": {
+      "id": "design-system-components-feedback-and-status-alert",
+      "path": "./src/components/ui/alert.stories.tsx",
+      "name": "Alert",
+      "description": "Points out something that affects the whole page. If it appears after the\npage loads, add role=\"status\" so screen readers announce it.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Points out something that affects the whole page. If it appears after the\npage loads, add role=\"status\" so screen readers announce it.",
+        "methods": [],
+        "displayName": "Alert",
+        "definedInFile": "src/components/ui/alert.tsx",
+        "actualName": "Alert",
+        "exportName": "Alert",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The point of the message, in bold."
+          },
+          "tone": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"info\" | \"success\" | \"warning\" | \"error\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"info\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"success\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"warning\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Sets the color. The screens only use warning.",
+            "defaultValue": {
+              "value": "\"warning\"",
+              "computed": false
+            }
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Replaces the default icon."
+          },
+          "onDismiss": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Shows a close button and runs this when it's pressed."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-feedback-and-status-alert--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => (\n  <Alert title=\"3 more citations compared to the last revision\" />\n);"
+        },
+        {
+          "id": "design-system-components-feedback-and-status-alert--multiple-signals",
+          "name": "Multiple Signals",
+          "snippet": "const MultipleSignals = () => (\n  <Alert\n    title=\"Multiple and/or resurfaced signals\"\n    icon={<Multiple aria-hidden />}\n    onDismiss={() => {}}\n  >\n    This submission may contain multiple integrity issues.\n  </Alert>\n);",
+          "description": "From the top of a submission page.",
+          "warning": "Incomplete snippet: `Multiple` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-alert--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <Alert title=\"Another screener has this submission\" tone=\"info\" />\n);"
+        },
+        {
+          "id": "design-system-components-feedback-and-status-alert--success",
+          "name": "Success",
+          "snippet": "const Success = () => (\n  <Alert title=\"Recommendation sent to editor\" tone=\"success\" />\n);"
+        },
+        {
+          "id": "design-system-components-feedback-and-status-alert--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <Alert title=\"Your note wasn't saved\" tone=\"error\">\n    Check your connection and try again.\n  </Alert>\n);"
+        }
+      ],
+      "import": "import { Alert } from './alert';"
+    },
+    "design-system-components-feedback-and-status-count": {
+      "id": "design-system-components-feedback-and-status-count",
+      "path": "./src/components/ui/count.stories.tsx",
+      "name": "Count",
+      "description": "A number in an outlined pill. Tabs use it to show how many items they hold.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "A number in an outlined pill. Tabs use it to show how many items they hold.",
+        "methods": [],
+        "displayName": "Count",
+        "definedInFile": "src/components/ui/count.tsx",
+        "actualName": "Count",
+        "exportName": "Count"
+      },
+      "stories": [
+        {
+          "id": "design-system-components-feedback-and-status-count--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Count>29</Count>;"
+        }
+      ],
+      "import": "import { Count } from './count';"
+    },
+    "design-system-components-feedback-and-status-page-message": {
+      "id": "design-system-components-feedback-and-status-page-message",
+      "path": "./src/components/ui/page-message.stories.tsx",
+      "name": "PageMessage",
+      "description": "Fills the page when there's nothing else to show, like a missing page or a\nsystem error. Always give people somewhere to go next.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Fills the page when there's nothing else to show, like a missing page or a\nsystem error. Always give people somewhere to go next.",
+        "methods": [],
+        "displayName": "PageMessage",
+        "definedInFile": "src/components/ui/page-message.tsx",
+        "actualName": "PageMessage",
+        "exportName": "PageMessage",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "What happened, as a full sentence."
+          },
+          "description": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "What someone can do about it."
+          },
+          "details": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{ label: string; value: string }",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "label",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "{ label: string; value: string }[]"
+            },
+            "description": "Details for a support request, like an error code."
+          },
+          "action": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "A way forward, like a link to the dashboard."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-feedback-and-status-page-message--not-found",
+          "name": "Not Found",
+          "snippet": "const NotFound = () => (\n  <PageMessage\n    title=\"The page cannot be found.\"\n    description=\"This page may not exist anymore, or may have moved.\"\n    details={[{ label: \"Error 404\", value: \"Page not found\" }]}\n    action={<Link size=\"lg\" href=\"#\">Go to the dashboard</Link>}\n  />\n);",
+          "description": "The Figma page has no way out, so this adds a link to the dashboard."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-page-message--system-error",
+          "name": "System Error",
+          "snippet": "const SystemError = () => (\n  <PageMessage\n    title=\"We have encountered a system error.\"\n    description=\"You can try refreshing the page to see if it loads. If it's a bigger issue, we'll get it fixed as soon as we can.\"\n    details={[{ label: \"Error ID\", value: \"00000000-0000-4000-8000-000000000000\" }]}\n    action={<Link size=\"lg\" href=\"#\">Go to the dashboard</Link>}\n  />\n);"
+        }
+      ],
+      "import": "import { Link } from './link';\nimport { PageMessage } from './page-message';"
+    },
+    "design-system-components-feedback-and-status-skeleton": {
+      "id": "design-system-components-feedback-and-status-skeleton",
+      "path": "./src/components/ui/skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "Holds a place while content loads. Match the size of what's coming, so the\npage doesn't jump. Screen readers skip it, so put a short status message next\nto a group of them.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Holds a place while content loads. Match the size of what's coming, so the\npage doesn't jump. Screen readers skip it, so put a short status message next\nto a group of them.",
+        "methods": [],
+        "displayName": "Skeleton",
+        "definedInFile": "src/components/ui/skeleton.tsx",
+        "actualName": "Skeleton",
+        "exportName": "Skeleton"
+      },
+      "stories": [
+        {
+          "id": "design-system-components-feedback-and-status-skeleton--line",
+          "name": "Line",
+          "snippet": "const Line = () => <Skeleton className=\"w-80\" />;"
+        },
+        {
+          "id": "design-system-components-feedback-and-status-skeleton--dashboard",
+          "name": "Dashboard",
+          "snippet": "const Dashboard = () => (\n  <div className=\"grid gap-4\">\n    <p role=\"status\" className=\"sr-only\">\n      Loading submissions\n    </p>\n    <Skeleton className=\"h-46\" />\n    <Skeleton className=\"h-46\" />\n    <Skeleton className=\"h-46\" />\n  </div>\n);",
+          "description": "The dashboard while submissions load. Each block is the height of a card."
+        }
+      ],
+      "import": "import { Skeleton } from './skeleton';"
+    },
+    "design-system-components-feedback-and-status-status-badge": {
+      "id": "design-system-components-feedback-and-status-status-badge",
+      "path": "./src/components/ui/status-badge.stories.tsx",
+      "name": "StatusBadge",
+      "description": "Says where a submission stands or what's wrong with it. Keep it to a few\nwords, and never rely on the color alone.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Says where a submission stands or what's wrong with it. Keep it to a few\nwords, and never rely on the color alone.",
+        "methods": [],
+        "displayName": "StatusBadge",
+        "definedInFile": "src/components/ui/status-badge.tsx",
+        "actualName": "StatusBadge",
+        "exportName": "StatusBadge",
+        "props": {
+          "tone": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"error\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"neutral\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"info\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"success\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"warning\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Sets the color. The text has to carry the meaning too.",
+            "defaultValue": {
+              "value": "\"neutral\"",
+              "computed": false
+            }
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"sm\" | \"md\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"sm\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "sm on submission cards, md on a submission's own page.",
+            "defaultValue": {
+              "value": "\"sm\"",
+              "computed": false
+            }
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Shows which kind of signal the submission has."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--needs-review",
+          "name": "Needs Review",
+          "snippet": "const NeedsReview = () => (\n  <StatusBadge icon={<Authors aria-hidden />}>\n    Needs review\n  </StatusBadge>\n);",
+          "description": "Nobody has picked it up. The icon shows what to check, which here is authorship.",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--assigned",
+          "name": "Assigned",
+          "snippet": "const Assigned = () => (\n  <StatusBadge icon={<Screener aria-hidden />} tone=\"info\">\n    Alex Rivera\n  </StatusBadge>\n);",
+          "description": "Someone is screening it. The badge shows their name.",
+          "warning": "Incomplete snippet: `Screener` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--no-action-needed",
+          "name": "No Action Needed",
+          "snippet": "const NoActionNeeded = () => (\n  <StatusBadge icon={<Authors aria-hidden />} tone=\"success\">\n    No action needed\n  </StatusBadge>\n);",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--reject-submission",
+          "name": "Reject Submission",
+          "snippet": "const RejectSubmission = () => (\n  <StatusBadge icon={<Authors aria-hidden />} tone=\"error\">\n    Reject submission\n  </StatusBadge>\n);",
+          "description": "Figma shows this in red on some screens and green on others. Red is the one to use.",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--multiple-signals",
+          "name": "Multiple Signals",
+          "snippet": "const MultipleSignals = () => (\n  <StatusBadge icon={<Multiple aria-hidden />} tone=\"warning\">\n    Needs review\n  </StatusBadge>\n);",
+          "description": "The flame means more than one signal, or a signal that came back.",
+          "warning": "Incomplete snippet: `Multiple` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--section-problems",
+          "name": "Section Problems",
+          "snippet": "const SectionProblems = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    <StatusBadge size=\"md\" tone=\"error\" icon={<Authors aria-hidden />}>\n      Authorship changes\n    </StatusBadge>\n    <StatusBadge size=\"md\" tone=\"error\" icon={<Editors aria-hidden />}>\n      Editor is author\n    </StatusBadge>\n    <StatusBadge size=\"md\" tone=\"error\" icon={<Citations aria-hidden />}>\n      Citations to reviewer\n    </StatusBadge>\n  </div>\n);",
+          "description": "Medium, in red, next to a section heading on the submission page.",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-feedback-and-status-status-badge--revision",
+          "name": "Revision",
+          "snippet": "const Revision = () => (\n  <StatusBadge icon={undefined} tone=\"info\">\n    R2\n  </StatusBadge>\n);",
+          "description": "Says which revision added something."
+        }
+      ],
+      "import": "import { StatusBadge } from './status-badge';"
+    },
+    "design-system-components-layout-and-structure-accordion": {
+      "id": "design-system-components-layout-and-structure-accordion",
+      "path": "./src/components/ui/accordion.stories.tsx",
+      "name": "AccordionItem",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AccordionItem",
+        "definedInFile": "src/components/ui/accordion.tsx",
+        "actualName": "AccordionItem",
+        "exportName": "AccordionItem",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The section's heading. It's always visible."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-accordion--revisions",
+          "name": "Revisions",
+          "snippet": "const Revisions = () => <Accordion type=\"multiple\" defaultValue={[\"r1\"]}>\n  <AccordionItem title=\"Revision 1 (R1)\" value=\"r1\">\n    <div className=\"grid gap-8 pl-4 md:grid-cols-3\">\n      <PersonCard role=\"Reviewer 1\" decision=\"In progress\" inProgress name=\"Robin Castellan\" />\n      <PersonCard role=\"Reviewer 2\" decision=\"Accept with minor revision\" name=\"Priya Nandakumar\" />\n    </div>\n  </AccordionItem>\n  <AccordionItem title=\"Revision 0 (R0)\" value=\"r0\">\n    <div className=\"pl-4\">\n      <PersonCard role=\"Reviewer 1\" decision=\"Reject\" name=\"Tomas Lindqvist\" />\n    </div>\n  </AccordionItem>\n</Accordion>;"
+        }
+      ],
+      "import": "import { Accordion, AccordionItem } from './accordion';\nimport { PersonCard } from './person-card';"
+    },
+    "design-system-components-layout-and-structure-citation": {
+      "id": "design-system-components-layout-and-structure-citation",
+      "path": "./src/components/ui/citation.stories.tsx",
+      "name": "Citation",
+      "description": "One entry in a reference list. The badge marks a citation added in a later\nrevision, and bold names show who benefits from it.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "One entry in a reference list. The badge marks a citation added in a later\nrevision, and bold names show who benefits from it.",
+        "methods": [],
+        "displayName": "Citation",
+        "definedInFile": "src/components/ui/citation.tsx",
+        "actualName": "Citation",
+        "exportName": "Citation",
+        "props": {
+          "number": {
+            "required": true,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Its place in the reference list."
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "href": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "source": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The journal. It shows in italics."
+          },
+          "published": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Volume, issue and date."
+          },
+          "authors": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": ""
+          },
+          "highlight": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": "Names to show in bold, like this submission's reviewers.",
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            }
+          },
+          "addedIn": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The revision that added this citation, like \"R2\". Leave it out for the first version."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-citation--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Citation\n    number={12}\n    title=\"Box size and cat occupancy: a field study of 400 cardboard containers\"\n    href=\"#\"\n    source=\"Annals of Feline Studies\"\n    published=\"Volume 11, February 2025\"\n    authors={[\"Imogen Vale\", \"Oscar Whitfield\", \"Priya Nandakumar\"]}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-layout-and-structure-citation--added-in-revision",
+          "name": "Added In Revision",
+          "snippet": "const AddedInRevision = () => (\n  <Citation\n    number={13}\n    title=\"Box size and cat occupancy: a field study of 400 cardboard containers\"\n    href=\"#\"\n    source=\"Annals of Feline Studies\"\n    published=\"Volume 11, February 2025\"\n    authors={[\"Imogen Vale\", \"Robin Castellan\"]}\n    addedIn=\"R2\"\n    highlight={[\"Robin Castellan\"]}\n  />\n);",
+          "description": "Added in revision 2, and one of its authors reviewed this submission."
+        }
+      ],
+      "import": "import { Citation } from './citation';"
+    },
+    "design-system-components-layout-and-structure-key-value-list": {
+      "id": "design-system-components-layout-and-structure-key-value-list",
+      "path": "./src/components/ui/key-value-list.stories.tsx",
+      "name": "KeyValueList",
+      "description": "Facts about one thing, like a manuscript's ID, journal and article type.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Facts about one thing, like a manuscript's ID, journal and article type.",
+        "methods": [],
+        "displayName": "KeyValueList",
+        "definedInFile": "src/components/ui/key-value-list.tsx",
+        "actualName": "KeyValueList",
+        "exportName": "KeyValueList",
+        "props": {
+          "items": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{ label: string; value: React.ReactNode }",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "label",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "value": {
+                          "name": "ReactReactNode",
+                          "raw": "React.ReactNode",
+                          "required": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "{ label: string; value: React.ReactNode }[]"
+            },
+            "description": "The labels and their values, most useful first."
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "\"sm\" | \"lg\"",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "\"sm\""
+                },
+                {
+                  "name": "literal",
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "sm is for submission cards. lg lines the values up in a column, for the submission page.",
+            "defaultValue": {
+              "value": "\"lg\"",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-key-value-list--submission-page",
+          "name": "Submission Page",
+          "snippet": "const SubmissionPage = () => (\n  <KeyValueList\n    items={[\n      { label: \"Manuscript ID\", value: \"AFS-D-24-01778\" },\n      { label: \"Journal\", value: <Link size=\"lg\" href=\"#\"><em>Annals of Feline Studies</em></Link> },\n      { label: \"Article type\", value: \"Original research article\" },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-layout-and-structure-key-value-list--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <KeyValueList\n    items={[\n      { label: \"Revision\", value: \"R1\" },\n      { label: \"Last modified\", value: \"21 August 2024\" },\n    ]}\n    size=\"sm\"\n  />\n);"
+        }
+      ],
+      "import": "import { KeyValueList } from './key-value-list';\nimport { Link } from './link';"
+    },
+    "design-system-components-layout-and-structure-metric": {
+      "id": "design-system-components-layout-and-structure-metric",
+      "path": "./src/components/ui/metric.stories.tsx",
+      "name": "Metric",
+      "description": "One number worth knowing, and how much it changed. The reference list uses it\nto show a jump in citations to a reviewer's work.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "One number worth knowing, and how much it changed. The reference list uses it\nto show a jump in citations to a reviewer's work.",
+        "methods": [],
+        "displayName": "Metric",
+        "definedInFile": "src/components/ui/metric.tsx",
+        "actualName": "Metric",
+        "exportName": "Metric",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "What the number counts."
+          },
+          "role": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "A line above the label, like a person's role."
+          },
+          "value": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The number, with a unit if it needs one."
+          },
+          "change": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Percent change since the last revision. Use a minus for a drop."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-metric--increase",
+          "name": "Increase",
+          "snippet": "const Increase = () => (\n  <Metric\n    role=\"Reviewer\"\n    label=\"Robin Castellan\"\n    value=\"12 citations\"\n    change={29}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-layout-and-structure-metric--decrease",
+          "name": "Decrease",
+          "snippet": "const Decrease = () => (\n  <Metric\n    role=\"Reviewer\"\n    label=\"Robin Castellan\"\n    value=\"7 citations\"\n    change={-4}\n  />\n);"
+        },
+        {
+          "id": "design-system-components-layout-and-structure-metric--no-change",
+          "name": "No Change",
+          "snippet": "const NoChange = () => (\n  <Metric\n    role={undefined}\n    label=\"Total citations\"\n    value=\"150\"\n    change={undefined}\n  />\n);"
+        }
+      ],
+      "import": "import { Metric } from './metric';"
+    },
+    "design-system-components-layout-and-structure-person-card": {
+      "id": "design-system-components-layout-and-structure-person-card",
+      "path": "./src/components/ui/person-card.stories.tsx",
+      "name": "PersonCard",
+      "description": "An editor or reviewer, with a line down the left side to hold it together.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "An editor or reviewer, with a line down the left side to hold it together.",
+        "methods": [],
+        "displayName": "PersonCard",
+        "definedInFile": "src/components/ui/person-card.tsx",
+        "actualName": "PersonCard",
+        "exportName": "PersonCard",
+        "props": {
+          "name": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "role": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Their part in this submission, like \"Handling editor\"."
+          },
+          "decision": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "A reviewer's recommendation, like \"Accept with minor revision\"."
+          },
+          "inProgress": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Puts the decision in italics while the review isn't finished.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "affiliations": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "string"
+                }
+              ],
+              "raw": "string[]"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            }
+          },
+          "email": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "A problem with this person's part in the submission."
+          },
+          "action": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "A link or button for seeing more about this person."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-person-card--reviewer",
+          "name": "Reviewer",
+          "snippet": "const Reviewer = () => (\n  <PersonCard\n    role=\"Reviewer\"\n    decision=\"Accept with minor revision\"\n    name=\"Robin Castellan\"\n    affiliations={[\"Northfield University\"]}\n    email=\"rcastellan@example.edu\"\n  />\n);"
+        },
+        {
+          "id": "design-system-components-layout-and-structure-person-card--in-progress",
+          "name": "In Progress",
+          "snippet": "const InProgress = () => (\n  <PersonCard\n    role=\"Reviewer\"\n    decision=\"In progress\"\n    name=\"Robin Castellan\"\n    affiliations={[\"Northfield University\"]}\n    email=\"rcastellan@example.edu\"\n    inProgress\n  />\n);"
+        },
+        {
+          "id": "design-system-components-layout-and-structure-person-card--editor-with-problem",
+          "name": "Editor With Problem",
+          "snippet": "const EditorWithProblem = () => (\n  <PersonCard\n    role=\"Handling editor\"\n    decision={undefined}\n    name=\"Tomas Lindqvist\"\n    affiliations={[]}\n    email=\"tlindqvist@example.edu\"\n    badge={<StatusBadge size=\"md\" tone=\"error\" icon={<Editors aria-hidden />}>\n      Editor is author\n    </StatusBadge>}\n  />\n);",
+          "warning": "Incomplete snippet: `Editors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-layout-and-structure-person-card--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n  <PersonCard\n    role=\"Reviewer\"\n    decision=\"Accept with minor revision\"\n    name=\"Robin Castellan\"\n    affiliations={[\"Northfield University\"]}\n    email=\"rcastellan@example.edu\"\n    action={<Button size=\"sm\" variant=\"secondary\">\n      About this review\n    </Button>}\n  />\n);"
+        }
+      ],
+      "import": "import { Button } from './button';\nimport { PersonCard } from './person-card';\nimport { StatusBadge } from './status-badge';"
+    },
+    "design-system-components-layout-and-structure-section-header": {
+      "id": "design-system-components-layout-and-structure-section-header",
+      "path": "./src/components/ui/section-header.stories.tsx",
+      "name": "SectionHeader",
+      "description": "Starts a section of the submission page. Badges on the right say what to\ncheck there, so people can find the problem by scanning.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Starts a section of the submission page. Badges on the right say what to\ncheck there, so people can find the problem by scanning.",
+        "methods": [],
+        "displayName": "SectionHeader",
+        "definedInFile": "src/components/ui/section-header.tsx",
+        "actualName": "SectionHeader",
+        "exportName": "SectionHeader",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The section's name."
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Matches the signal icon for this section."
+          },
+          "badges": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Badges for problems found in this section."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-section-header--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SectionHeader title=\"Reviewers\" icon={<Reviewers aria-hidden />} />\n);",
+          "warning": "Incomplete snippet: `Reviewers` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-layout-and-structure-section-header--with-badges",
+          "name": "With Badges",
+          "snippet": "const WithBadges = () => (\n  <SectionHeader\n    title=\"Authors\"\n    icon={<Authors aria-hidden />}\n    badges={<>\n      <StatusBadge size=\"md\" tone=\"error\" icon={<Authors aria-hidden />}>\n        Authorship changes\n      </StatusBadge>\n      <StatusBadge size=\"md\" tone=\"error\" icon={<Editors aria-hidden />}>\n        Editor is author\n      </StatusBadge>\n    </>}\n  />\n);",
+          "warning": "Incomplete snippet: `Authors`, `Editors` could not be resolved statically."
+        }
+      ],
+      "import": "import { SectionHeader } from './section-header';\nimport { StatusBadge } from './status-badge';"
+    },
+    "design-system-components-layout-and-structure-submission-card": {
+      "id": "design-system-components-layout-and-structure-submission-card",
+      "path": "./src/components/ui/submission-card.stories.tsx",
+      "name": "SubmissionCard",
+      "description": "One submission on the dashboard. Status comes first, because that's how\nscreeners decide what to open next. The title is the link.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "One submission on the dashboard. Status comes first, because that's how\nscreeners decide what to open next. The title is the link.",
+        "methods": [],
+        "displayName": "SubmissionCard",
+        "definedInFile": "src/components/ui/submission-card.tsx",
+        "actualName": "SubmissionCard",
+        "exportName": "SubmissionCard",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "href": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "manuscriptId": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "journal": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "articleType": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "revision": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The current revision, like \"R1\"."
+          },
+          "lastModified": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "status": {
+            "required": true,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "A StatusBadge that says where the submission stands."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-submission-card--needs-review",
+          "name": "Needs Review",
+          "snippet": "const NeedsReview = () => (\n  <SubmissionCard\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    href=\"#\"\n    manuscriptId=\"BSE-D-24-03321\"\n    journal=\"Bread Science and Engineering\"\n    articleType=\"Review article\"\n    revision=\"R1\"\n    lastModified=\"21 August 2024\"\n    status={<StatusBadge icon={<Authors aria-hidden />}>Needs review</StatusBadge>}\n  />\n);",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-layout-and-structure-submission-card--assigned",
+          "name": "Assigned",
+          "snippet": "const Assigned = () => (\n  <SubmissionCard\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    href=\"#\"\n    manuscriptId=\"BSE-D-24-03321\"\n    journal=\"Bread Science and Engineering\"\n    articleType=\"Review article\"\n    revision=\"R1\"\n    lastModified=\"21 August 2024\"\n    status={<StatusBadge tone=\"info\" icon={<Screener aria-hidden />}>Alex Rivera</StatusBadge>}\n  />\n);",
+          "warning": "Incomplete snippet: `Screener` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-layout-and-structure-submission-card--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => (\n  <SubmissionCard\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    href=\"#\"\n    manuscriptId=\"BSE-D-24-03321\"\n    journal=\"Bread Science and Engineering\"\n    articleType=\"Review article\"\n    revision=\"R1\"\n    lastModified=\"21 August 2024\"\n    status={<StatusBadge tone=\"success\" icon={<Authors aria-hidden />}>No action needed</StatusBadge>}\n  />\n);",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        }
+      ],
+      "import": "import { StatusBadge } from './status-badge';\nimport { SubmissionCard } from './submission-card';"
+    },
+    "design-system-components-layout-and-structure-table": {
+      "id": "design-system-components-layout-and-structure-table",
+      "path": "./src/components/ui/table.stories.tsx",
+      "name": "Table",
+      "description": "For comparing rows of the same kind of thing. The submission page uses it for\nauthors. On a narrow screen it scrolls sideways inside its own box.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "For comparing rows of the same kind of thing. The submission page uses it for\nauthors. On a narrow screen it scrolls sideways inside its own box.",
+        "methods": [],
+        "displayName": "Table",
+        "definedInFile": "src/components/ui/table.tsx",
+        "actualName": "Table",
+        "exportName": "Table",
+        "props": {
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Names the table for screen readers, like \"Authors\"."
+          }
+        }
+      },
+      "subcomponents": {
+        "TableRow": {
+          "name": "TableRow",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableRow } from './table';",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "TableRow",
+            "definedInFile": "src/components/ui/table.tsx",
+            "actualName": "TableRow",
+            "exportName": "TableRow",
+            "props": {
+              "changed": {
+                "required": false,
+                "tsType": {
+                  "name": "boolean"
+                },
+                "description": "Makes the row bold, for an author who was added or removed.",
+                "defaultValue": {
+                  "value": "false",
+                  "computed": false
+                }
+              }
+            }
+          }
+        },
+        "TableCell": {
+          "name": "TableCell",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableCell } from './table';",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "",
+            "methods": [],
+            "displayName": "TableCell",
+            "definedInFile": "src/components/ui/table.tsx",
+            "actualName": "TableCell",
+            "exportName": "TableCell",
+            "props": {
+              "alignEnd": {
+                "required": false,
+                "tsType": {
+                  "name": "boolean"
+                },
+                "description": "Lines text up on the right, for dates and numbers.",
+                "defaultValue": {
+                  "value": "false",
+                  "computed": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-layout-and-structure-table--authors",
+          "name": "Authors",
+          "snippet": "const Authors = () => <Table label=\"Authors\">\n  <TableHeader>\n    <tr>\n      <TableHead className=\"w-10\"><span className=\"sr-only\">Change</span></TableHead>\n      <TableHead className=\"w-10\"><span className=\"sr-only\">Order</span></TableHead>\n      <TableHead>Name</TableHead>\n      <TableHead>Revision</TableHead>\n      <TableHead>Email address</TableHead>\n      <TableHead>Affiliation</TableHead>\n      <TableHead alignEnd>Date modified</TableHead>\n    </tr>\n  </TableHeader>\n  <TableBody>\n    {authors.map((author, i) => (\n      <TableRow key={author.name} changed={Boolean(author.change)}>\n        <TableCell>\n          {author.change === \"added\" && (\n            <>\n              <Added aria-hidden />\n              <span className=\"sr-only\">Added</span>\n            </>\n          )}\n          {author.change === \"removed\" && (\n            <>\n              <Removed aria-hidden className=\"text-alert-text\" />\n              <span className=\"sr-only\">Removed</span>\n            </>\n          )}\n        </TableCell>\n        <TableCell>{i + 1}.</TableCell>\n        <TableCell>{author.name}</TableCell>\n        <TableCell>{author.revision}</TableCell>\n        <TableCell>{author.email}</TableCell>\n        <TableCell>{author.from}</TableCell>\n        <TableCell alignEnd>{author.date}</TableCell>\n      </TableRow>\n    ))}\n  </TableBody>\n</Table>;",
+          "description": "Bold rows changed since the last revision. The icon says how."
+        }
+      ],
+      "import": "import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table';"
+    },
+    "design-system-components-people-and-notes-avatar": {
+      "id": "design-system-components-people-and-notes-avatar",
+      "path": "./src/components/ui/avatar.stories.tsx",
+      "name": "Avatar",
+      "description": "A person's initials in a circle. Always show the full name next to it, so\nscreen readers skip the initials.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "A person's initials in a circle. Always show the full name next to it, so\nscreen readers skip the initials.",
+        "methods": [],
+        "displayName": "Avatar",
+        "definedInFile": "src/components/ui/avatar.tsx",
+        "actualName": "Avatar",
+        "exportName": "Avatar",
+        "props": {
+          "name": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The person's full name. The avatar shows the first and last initials."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-people-and-notes-avatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Avatar name=\"Alex Rivera\" />;"
+        },
+        {
+          "id": "design-system-components-people-and-notes-avatar--with-name",
+          "name": "With Name",
+          "snippet": "const WithName = () => <p className=\"flex items-center gap-4 text-lg font-bold\">\n  <Avatar name=\"Alex Rivera\" /> Alex Rivera\n</p>;"
+        }
+      ],
+      "import": "import { Avatar } from './avatar';"
+    },
+    "design-system-components-people-and-notes-note": {
+      "id": "design-system-components-people-and-notes-note",
+      "path": "./src/components/ui/note.stories.tsx",
+      "name": "Note",
+      "description": "A note on a submission. Notes go newest first.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "A note on a submission. Notes go newest first.",
+        "methods": [],
+        "displayName": "Note",
+        "definedInFile": "src/components/ui/note.tsx",
+        "actualName": "Note",
+        "exportName": "Note",
+        "props": {
+          "author": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Who wrote it."
+          },
+          "date": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The date and time, with the time zone."
+          },
+          "decision": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "The screener's recommended action, as a StatusBadge. A note with a decision\ngets a panel behind it, so it stands out from general comments."
+          }
+        }
+      },
+      "subcomponents": {
+        "NoteForm": {
+          "name": "NoteForm",
+          "path": "./src/components/ui/note.tsx",
+          "description": "Where someone adds a note. The buttons turn on once there's text to save.",
+          "import": "import { NoteForm } from './note';",
+          "jsDocTags": {},
+          "reactDocgen": {
+            "description": "Where someone adds a note. The buttons turn on once there's text to save.",
+            "methods": [],
+            "displayName": "NoteForm",
+            "definedInFile": "src/components/ui/note.tsx",
+            "actualName": "NoteForm",
+            "exportName": "NoteForm",
+            "props": {
+              "author": {
+                "required": true,
+                "tsType": {
+                  "name": "string"
+                },
+                "description": "The person writing."
+              },
+              "limit": {
+                "required": false,
+                "tsType": {
+                  "name": "number"
+                },
+                "description": "Characters allowed. The screens use 250.",
+                "defaultValue": {
+                  "value": "250",
+                  "computed": false
+                }
+              },
+              "onAdd": {
+                "required": false,
+                "tsType": {
+                  "name": "signature",
+                  "type": "function",
+                  "raw": "(text: string) => void",
+                  "signature": {
+                    "arguments": [
+                      {
+                        "type": {
+                          "name": "string"
+                        },
+                        "name": "text"
+                      }
+                    ],
+                    "return": {
+                      "name": "void"
+                    }
+                  }
+                },
+                "description": "Runs with the note's text."
+              }
+            },
+            "composes": [
+              "Omit"
+            ]
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-components-people-and-notes-note--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Note author=\"Alex Rivera\" date=\"2 September 2024 at 3:35 EST\">\n    The new author shares an address with reviewer 2. I asked the editor to confirm.\n  </Note>\n);"
+        },
+        {
+          "id": "design-system-components-people-and-notes-note--with-decision",
+          "name": "With Decision",
+          "snippet": "const WithDecision = () => (\n  <Note\n    author=\"Alex Rivera\"\n    date=\"2 September 2024 at 3:35 EST\"\n    decision={<StatusBadge tone=\"error\" icon={<Authors aria-hidden />}>Reject submission</StatusBadge>}\n  >\n    The new author shares an address with reviewer 2. I asked the editor to confirm.\n  </Note>\n);",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        },
+        {
+          "id": "design-system-components-people-and-notes-note--add-a-note",
+          "name": "Add A Note",
+          "snippet": "const AddANote = () => <NoteForm author=\"Alex Rivera\" />;",
+          "description": "Type something to turn the buttons on."
+        }
+      ],
+      "import": "import { Note, NoteForm } from './note';\nimport { StatusBadge } from './status-badge';"
+    },
+    "design-system-app-chrome-app-shell": {
+      "id": "design-system-app-chrome-app-shell",
+      "path": "./src/app-chrome/app-shell.stories.tsx",
+      "name": "AppShell",
+      "description": "The frame around every page: header, content up to 1130px wide, then footer.\nKeyboard users get a link that jumps past the header.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "The frame around every page: header, content up to 1130px wide, then footer.\nKeyboard users get a link that jumps past the header.",
+        "methods": [],
+        "displayName": "AppShell",
+        "definedInFile": "src/app-chrome/app-shell.tsx",
+        "actualName": "AppShell",
+        "exportName": "AppShell",
+        "props": {
+          "header": {
+            "required": true,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "An AppHeader."
+          },
+          "footer": {
+            "required": true,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "An AppFooter."
+          },
+          "sidebar": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Filters, shown left of the content. On narrow screens they move above it."
+          },
+          "sidebarLabel": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Names the sidebar for screen readers.",
+            "defaultValue": {
+              "value": "\"Filters\"",
+              "computed": false
+            }
+          },
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": ""
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-app-chrome-app-shell--with-filters",
+          "name": "With Filters",
+          "snippet": "const WithFilters = () => (\n  <AppShell\n    header={<ExampleHeader />}\n    footer={<ExampleFooter />}\n    sidebar={<>\n      <FilterGroup\n        title=\"Signals\"\n        options={[\n          { value: \"a\", label: \"Authors\", count: 1, icon: <Authors aria-hidden /> },\n          { value: \"r\", label: \"Reviewers\", count: 3, icon: <Reviewers aria-hidden /> },\n          { value: \"m\", label: \"Multiple or resurfaced\", count: 2, icon: <Multiple aria-hidden /> },\n        ]}\n      />\n      <FilterGroup\n        title=\"Status\"\n        options={[\n          { value: \"n\", label: \"Needs review\", count: 8 },\n          { value: \"p\", label: \"In progress\", count: 2 },\n          { value: \"c\", label: \"Screening complete\", count: 4 },\n        ]}\n      />\n    </>}\n  >\n    <>\n      <h1 className=\"sr-only\">Submissions</h1>\n      <div className=\"mb-4 flex justify-end\">\n        <Select\n          label=\"Sort by\"\n          labelPosition=\"beside\"\n          defaultValue=\"oldest\"\n          options={[\n            { value: \"oldest\", label: \"Oldest to newest\" },\n            { value: \"newest\", label: \"Newest to oldest\" },\n          ]}\n        />\n      </div>\n      <h2 className=\"sr-only\">Results</h2>\n      <div className=\"grid gap-4\">\n        <SubmissionCard\n          title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n          href=\"#\"\n          manuscriptId=\"BSE-D-24-03321\"\n          journal=\"Bread Science and Engineering\"\n          articleType=\"Review article\"\n          revision=\"R1\"\n          lastModified=\"21 August 2024\"\n          status={<StatusBadge icon={<Authors aria-hidden />}>Needs review</StatusBadge>}\n        />\n        <SubmissionCard\n          title=\"Box size and cat occupancy: a field study of 400 cardboard containers\"\n          href=\"#\"\n          manuscriptId=\"AFS-D-24-01778\"\n          journal=\"Annals of Feline Studies\"\n          articleType=\"Original research article\"\n          revision=\"R4\"\n          lastModified=\"18 August 2024\"\n          status={\n            <StatusBadge tone=\"info\" icon={<Screener aria-hidden />}>\n              Alex Rivera\n            </StatusBadge>\n          }\n        />\n        <SubmissionCard\n          title=\"Load limits of open-faced sandwiches under uneven toppings\"\n          href=\"#\"\n          manuscriptId=\"JSS-D-24-00412\"\n          journal=\"Journal of Sandwich Structure\"\n          articleType=\"Research paper\"\n          revision=\"R3\"\n          lastModified=\"6 August 2024\"\n          status={\n            <StatusBadge tone=\"success\" icon={<Reviewers aria-hidden />}>\n              No action needed\n            </StatusBadge>\n          }\n        />\n      </div>\n      <LoadMore className=\"mt-8\" shown={3} total={14} noun=\"submissions\" />\n    </>\n  </AppShell>\n);",
+          "description": "A list page. Filters sit on the left, and the sort control is above the results.",
+          "warning": "Incomplete snippet: `Authors`, `Screener`, `Reviewers`, `Multiple` could not be resolved statically."
+        },
+        {
+          "id": "design-system-app-chrome-app-shell--one-column",
+          "name": "One Column",
+          "snippet": "const OneColumn = () => (\n  <AppShell header={<ExampleHeader />} footer={<ExampleFooter />}>\n    <>\n      <PageHeader\n        title=\"Box size and cat occupancy: a field study of 400 cardboard containers\"\n        backHref=\"#\"\n        status={\n          <StatusBadge size=\"md\" tone=\"info\" icon={<Screener aria-hidden />}>\n            Alex Rivera\n          </StatusBadge>\n        }\n        actions={\n          <>\n            <Button variant=\"secondary\">Unassign</Button>\n            <Button>\n              <Check aria-hidden /> Complete screening\n            </Button>\n          </>\n        }\n      />\n      <SectionHeader className=\"mt-4\" title=\"Submission info\" icon={<Doc aria-hidden />} />\n      <KeyValueList\n        className=\"mt-4 pl-4\"\n        items={[\n          { label: \"Manuscript ID\", value: \"AFS-D-24-01778\" },\n          { label: \"Journal\", value: <em>Annals of Feline Studies</em> },\n          { label: \"Article type\", value: \"Original research article\" },\n        ]}\n      />\n    </>\n  </AppShell>\n);",
+          "description": "A page about one submission, with a page header and no sidebar.",
+          "warning": "Incomplete snippet: `Screener`, `Check`, `Doc` could not be resolved statically."
+        },
+        {
+          "id": "design-system-app-chrome-app-shell--error-page",
+          "name": "Error Page",
+          "snippet": "const ErrorPage = () => (\n  <AppShell header={<ExampleHeader />} footer={<ExampleFooter />}>\n    <PageMessage\n      title=\"The page cannot be found.\"\n      description=\"This page may not exist anymore, or may have moved.\"\n      details={[{ label: \"Error 404\", value: \"Page not found\" }]}\n      action={\n        <Link size=\"lg\" href=\"#\">\n          Go to the dashboard\n        </Link>\n      }\n    />\n  </AppShell>\n);"
+        }
+      ],
+      "import": "import { AppShell } from './app-shell';\nimport { Button } from '@/components/ui/button';\nimport { ExampleFooter, ExampleHeader } from './parts';\nimport { FilterGroup } from '@/components/ui/filter-group';\nimport { KeyValueList } from '@/components/ui/key-value-list';\nimport { Link } from '@/components/ui/link';\nimport { LoadMore } from '@/components/ui/load-more';\nimport { PageHeader } from './page-header';\nimport { PageMessage } from '@/components/ui/page-message';\nimport { SectionHeader } from '@/components/ui/section-header';\nimport { Select } from '@/components/ui/select';\nimport { StatusBadge } from '@/components/ui/status-badge';\nimport { SubmissionCard } from '@/components/ui/submission-card';"
+    },
+    "design-system-app-chrome-app-header": {
+      "id": "design-system-app-chrome-app-header",
+      "path": "./src/app-chrome/app-header.stories.tsx",
+      "name": "AppHeader",
+      "description": "The top of every page: a white row for the logo, then the blue bar.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "The top of every page: a white row for the logo, then the blue bar.",
+        "methods": [],
+        "displayName": "AppHeader",
+        "definedInFile": "src/app-chrome/app-header.tsx",
+        "actualName": "AppHeader",
+        "exportName": "AppHeader",
+        "props": {
+          "appName": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The name of the app, shown in the blue bar."
+          },
+          "href": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Where the app name goes.",
+            "defaultValue": {
+              "value": "\"/\"",
+              "computed": false
+            }
+          },
+          "logo": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "The owner's logo, up to 48px tall. Without one, the white row goes away."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-app-chrome-app-header--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AppHeader appName=\"Check Integrity\" href=\"#\" logo={<LogoPlaceholder />} />\n);"
+        },
+        {
+          "id": "design-system-app-chrome-app-header--without-logo",
+          "name": "Without Logo",
+          "snippet": "const WithoutLogo = () => (\n  <AppHeader appName=\"Check Integrity\" href=\"#\" logo={undefined} />\n);"
+        }
+      ],
+      "import": "import { AppHeader } from './app-header';\nimport { LogoPlaceholder } from './parts';"
+    },
+    "design-system-app-chrome-page-header": {
+      "id": "design-system-app-chrome-page-header",
+      "path": "./src/app-chrome/page-header.stories.tsx",
+      "name": "PageHeader",
+      "description": "The top of a submission page. The way back is on the left. Who has it and\nwhat they can do are on the right.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "The top of a submission page. The way back is on the left. Who has it and\nwhat they can do are on the right.",
+        "methods": [],
+        "displayName": "PageHeader",
+        "definedInFile": "src/app-chrome/page-header.tsx",
+        "actualName": "PageHeader",
+        "exportName": "PageHeader",
+        "props": {
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The page's main heading. On a submission, it's the manuscript title."
+          },
+          "backHref": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Where the back link goes."
+          },
+          "backLabel": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Names the page it goes back to.",
+            "defaultValue": {
+              "value": "\"Back to dashboard\"",
+              "computed": false
+            }
+          },
+          "status": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "A StatusBadge with the screener's name or the decision."
+          },
+          "actions": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Buttons, with the main one on the right."
+          },
+          "alert": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "An Alert about the whole page."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "design-system-app-chrome-page-header--needs-review",
+          "name": "Needs Review",
+          "snippet": "const NeedsReview = () => (\n  <PageHeader\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    backHref=\"#\"\n    status={<StatusBadge size=\"md\" icon={<Authors aria-hidden />}>Needs review</StatusBadge>}\n    actions={<Button>\n      <Plus aria-hidden /> Start screening\n    </Button>}\n  />\n);",
+          "description": "Nobody has picked it up yet.",
+          "warning": "Incomplete snippet: `Authors`, `Plus` could not be resolved statically."
+        },
+        {
+          "id": "design-system-app-chrome-page-header--in-progress",
+          "name": "In Progress",
+          "snippet": "const InProgress = () => (\n  <PageHeader\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    backHref=\"#\"\n    status={<StatusBadge size=\"md\" tone=\"info\" icon={<Screener aria-hidden />}>\n      Alex Rivera\n    </StatusBadge>}\n    actions={<>\n      <Button variant=\"secondary\">Unassign</Button>\n      <Button>\n        <Check aria-hidden /> Complete screening\n      </Button>\n    </>}\n  />\n);",
+          "description": "The person screening it can give it back or finish.",
+          "warning": "Incomplete snippet: `Screener`, `Check` could not be resolved statically."
+        },
+        {
+          "id": "design-system-app-chrome-page-header--multiple-signals",
+          "name": "Multiple Signals",
+          "snippet": "const MultipleSignals = () => (\n  <PageHeader\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    backHref=\"#\"\n    status={<StatusBadge size=\"md\" tone=\"info\" icon={<Screener aria-hidden />}>\n      Alex Rivera\n    </StatusBadge>}\n    actions={<>\n      <Button variant=\"secondary\">Unassign</Button>\n      <Button>\n        <Check aria-hidden /> Complete screening\n      </Button>\n    </>}\n    alert={<Alert\n      title=\"Multiple and/or resurfaced signals\"\n      icon={<Multiple aria-hidden />}\n      onDismiss={() => {}}\n    >\n      This submission may contain multiple integrity issues.\n    </Alert>}\n  />\n);",
+          "warning": "Incomplete snippet: `Screener`, `Check`, `Multiple` could not be resolved statically."
+        },
+        {
+          "id": "design-system-app-chrome-page-header--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => (\n  <PageHeader\n    title=\"Crust formation in slow-proofed sourdough: a thermal imaging approach\"\n    backHref=\"#\"\n    status={<StatusBadge size=\"md\" tone=\"success\" icon={<Authors aria-hidden />}>\n      No action needed\n    </StatusBadge>}\n  />\n);",
+          "description": "Screening is done, so there's nothing left to press.",
+          "warning": "Incomplete snippet: `Authors` could not be resolved statically."
+        }
+      ],
+      "import": "import { Alert } from '@/components/ui/alert';\nimport { Button } from '@/components/ui/button';\nimport { PageHeader } from './page-header';\nimport { StatusBadge } from '@/components/ui/status-badge';"
+    },
+    "design-system-app-chrome-app-footer": {
+      "id": "design-system-app-chrome-app-footer",
+      "path": "./src/app-chrome/app-footer.stories.tsx",
+      "name": "AppFooter",
+      "description": "The bottom of every page, under an orange line.",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "The bottom of every page, under an orange line.",
+        "methods": [],
+        "displayName": "AppFooter",
+        "definedInFile": "src/app-chrome/app-footer.tsx",
+        "actualName": "AppFooter",
+        "exportName": "AppFooter",
+        "props": {
+          "links": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "signature",
+                  "type": "object",
+                  "raw": "{ label: string; href: string }",
+                  "signature": {
+                    "properties": [
+                      {
+                        "key": "label",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      },
+                      {
+                        "key": "href",
+                        "value": {
+                          "name": "string",
+                          "required": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "raw": "{ label: string; href: string }[]"
+            },
+            "description": "Legal and help links."
+          },
+          "legal": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Copyright or other small print."
+          },
+          "logo": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "The owner's logo, up to 80px tall."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "design-system-app-chrome-app-footer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AppFooter\n    logo={<LogoPlaceholder />}\n    links={[\n      { label: \"Terms and conditions\", href: \"#\" },\n      { label: \"Privacy policy\", href: \"#\" },\n    ]}\n    legal=\"Copyright line goes here.\"\n  />\n);"
+        }
+      ],
+      "import": "import { AppFooter } from './app-footer';\nimport { LogoPlaceholder } from './parts';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 493
+  }
+}

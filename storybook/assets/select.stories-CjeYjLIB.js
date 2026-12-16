@@ -1,0 +1,14 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-DbQu2MAR.js";import{n as i,t as a}from"./select-MTHzRuBu.js";var o,s,c,l,u,d,f,p,m;function h(){return(h=e((()=>{n(),i(),o=t(),s=r.meta({title:`Design System/Components/Forms/Select`,component:a,tags:[`autodocs`],args:{label:`Recommendation`,options:[{value:`none`,label:`No action needed`},{value:`author`,label:`Send back to author`},{value:`reject`,label:`Recommend rejection`}]},argTypes:{size:{control:`inline-radio`,options:[`sm`,`md`,`lg`,`xl`]},labelPosition:{control:`inline-radio`,options:[`above`,`beside`]}},decorators:[e=>(0,o.jsx)(`div`,{className:`max-w-135`,children:e()})]}),c=s.story(),l=s.story({args:{defaultValue:`author`}}),u=s.story({args:{label:`Sort by`,labelPosition:`beside`,defaultValue:`oldest`,className:`max-w-80`,options:[{value:`oldest`,label:`Oldest to newest`},{value:`newest`,label:`Newest to oldest`}]}}),d=s.story({args:{size:`sm`,label:`Authorship changes`,labelPosition:`beside`}}),f=s.story({args:{error:`Choose a recommendation to finish.`}}),p=s.story({args:{disabled:!0}}),m=[`Default`,`Filled`,`LabelBeside`,`Small`,`WithError`,`Disabled`],c.input.parameters={...c.input.parameters,docs:{...c.input.parameters?.docs,source:{originalSource:`meta.story()`,...c.input.parameters?.docs?.source}}},l.input.parameters={...l.input.parameters,docs:{...l.input.parameters?.docs,source:{originalSource:`meta.story({ args: { defaultValue: "author" } })`,...l.input.parameters?.docs?.source}}},u.input.parameters={...u.input.parameters,docs:{...u.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    label: "Sort by",
+    labelPosition: "beside",
+    defaultValue: "oldest",
+    className: "max-w-80",
+    options: [
+      { value: "oldest", label: "Oldest to newest" },
+      { value: "newest", label: "Newest to oldest" },
+    ],
+  },
+})`,...u.input.parameters?.docs?.source},description:{story:`The dashboard's sort control.`,...u.input.parameters?.docs?.description}}},d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: { size: "sm", label: "Authorship changes", labelPosition: "beside" },
+})`,...d.input.parameters?.docs?.source}}},f.input.parameters={...f.input.parameters,docs:{...f.input.parameters?.docs,source:{originalSource:`meta.story({ args: { error: "Choose a recommendation to finish." } })`,...f.input.parameters?.docs?.source}}},p.input.parameters={...p.input.parameters,docs:{...p.input.parameters?.docs,source:{originalSource:`meta.story({ args: { disabled: true } })`,...p.input.parameters?.docs?.source}}}})))()}h();export{c as Default,p as Disabled,l as Filled,u as LabelBeside,d as Small,f as WithError,m as __namedExportsOrder};

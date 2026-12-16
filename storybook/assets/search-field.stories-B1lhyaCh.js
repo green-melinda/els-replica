@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-DbQu2MAR.js";import{n as i,t as a}from"./search-field-bnqggnO5.js";var o,s,c,l,u;function d(){return(d=e((()=>{n(),i(),o=t(),s=r.meta({title:`Design System/Components/Navigation/Search field`,component:a,tags:[`autodocs`],args:{label:`Search for submission`},argTypes:{size:{control:`inline-radio`,options:[`md`,`lg`]}},decorators:[e=>(0,o.jsx)(`div`,{className:`max-w-200`,children:e()})]}),c=s.story(),l=s.story({args:{size:`lg`,label:`Search citations`,helper:`Try an author, editor, reviewer or journal.`}}),u=[`Default`,`Large`],c.input.parameters={...c.input.parameters,docs:{...c.input.parameters?.docs,source:{originalSource:`meta.story()`,...c.input.parameters?.docs?.source}}},l.input.parameters={...l.input.parameters,docs:{...l.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    size: "lg",
+    label: "Search citations",
+    helper: "Try an author, editor, reviewer or journal.",
+  },
+})`,...l.input.parameters?.docs?.source},description:{story:`Figma puts this hint inside the field, where it disappears as soon as someone types.`,...l.input.parameters?.docs?.description}}}})))()}d();export{c as Default,l as Large,u as __namedExportsOrder};

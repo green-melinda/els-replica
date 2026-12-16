@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-DbQu2MAR.js";import{i,n as a,r as o}from"./icons-BPwCXyFz.js";import{n as s,t as c}from"./status-badge-aqmp5-jr.js";import{n as l,t as u}from"./submission-card-DgBYugOt.js";var d,f,p,m,h,g,_,v;function y(){return(y=e((()=>{n(),a(),s(),l(),d=t(),f=i.authors,p=o.screener,m=r.meta({title:`Design System/Components/Layout and structure/Submission card`,component:u,tags:[`autodocs`],args:{title:`Crust formation in slow-proofed sourdough: a thermal imaging approach`,href:`#`,manuscriptId:`BSE-D-24-03321`,journal:`Bread Science and Engineering`,articleType:`Review article`,revision:`R1`,lastModified:`21 August 2024`,status:(0,d.jsx)(c,{icon:(0,d.jsx)(f,{"aria-hidden":!0}),children:`Needs review`})},argTypes:{status:{control:!1}}}),h=m.story(),g=m.story({args:{status:(0,d.jsx)(c,{tone:`info`,icon:(0,d.jsx)(p,{"aria-hidden":!0}),children:`Alex Rivera`})}}),_=m.story({args:{status:(0,d.jsx)(c,{tone:`success`,icon:(0,d.jsx)(f,{"aria-hidden":!0}),children:`No action needed`})}}),v=[`NeedsReview`,`Assigned`,`Complete`],h.input.parameters={...h.input.parameters,docs:{...h.input.parameters?.docs,source:{originalSource:`meta.story()`,...h.input.parameters?.docs?.source}}},g.input.parameters={...g.input.parameters,docs:{...g.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    status: <StatusBadge tone="info" icon={<Screener aria-hidden />}>Alex Rivera</StatusBadge>,
+  },
+})`,...g.input.parameters?.docs?.source}}},_.input.parameters={..._.input.parameters,docs:{..._.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    status: <StatusBadge tone="success" icon={<Authors aria-hidden />}>No action needed</StatusBadge>,
+  },
+})`,..._.input.parameters?.docs?.source}}}})))()}y();export{g as Assigned,_ as Complete,h as NeedsReview,v as __namedExportsOrder};

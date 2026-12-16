@@ -1,0 +1,8 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-DbQu2MAR.js";import{n as i,t as a}from"./link-D0LPnbcL.js";import{n as o,t as s}from"./page-message-CrKLYAim.js";var c,l,u,d,f;function p(){return(p=e((()=>{n(),i(),o(),c=t(),l=r.meta({title:`Design System/Components/Feedback and status/Page message`,component:s,tags:[`autodocs`],args:{title:`The page cannot be found.`,description:`This page may not exist anymore, or may have moved.`,details:[{label:`Error 404`,value:`Page not found`}],action:(0,c.jsx)(a,{size:`lg`,href:`#`,children:`Go to the dashboard`})},argTypes:{action:{control:!1}}}),u=l.story(),d=l.story({args:{title:`We have encountered a system error.`,description:`You can try refreshing the page to see if it loads. If it's a bigger issue, we'll get it fixed as soon as we can.`,details:[{label:`Error ID`,value:`00000000-0000-4000-8000-000000000000`}]}}),f=[`NotFound`,`SystemError`],u.input.parameters={...u.input.parameters,docs:{...u.input.parameters?.docs,source:{originalSource:`meta.story()`,...u.input.parameters?.docs?.source},description:{story:`The Figma page has no way out, so this adds a link to the dashboard.`,...u.input.parameters?.docs?.description}}},d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    title: "We have encountered a system error.",
+    description:
+      "You can try refreshing the page to see if it loads. If it's a bigger issue, we'll get it fixed as soon as we can.",
+    details: [{ label: "Error ID", value: "00000000-0000-4000-8000-000000000000" }],
+  },
+})`,...d.input.parameters?.docs?.source}}}})))()}p();export{u as NotFound,d as SystemError,f as __namedExportsOrder};

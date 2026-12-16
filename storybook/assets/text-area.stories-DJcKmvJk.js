@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,n,r}from"./iframe-DbQu2MAR.js";import{n as i,t as a}from"./text-area-B3G4aA3G.js";var o,s,c,l,u,d,f;function p(){return(p=e((()=>{n(),i(),o=t(),s=r.meta({title:`Design System/Components/Forms/Text area`,component:a,tags:[`autodocs`],args:{label:`Rationale for recommendation`},decorators:[e=>(0,o.jsx)(`div`,{className:`max-w-135`,children:e()})]}),c=s.story(),l=s.story({args:{limit:500,helper:`Notes may not exceed 500 characters.`}}),u=s.story({args:{limit:120,helper:`Notes may not exceed 120 characters.`,defaultValue:`Two authors were added in revision 2 with no explanation, and both share an address with the reviewer. Please ask the editor to check.`}}),d=s.story({args:{disabled:!0}}),f=[`Default`,`WithLimit`,`OverTheLimit`,`Disabled`],c.input.parameters={...c.input.parameters,docs:{...c.input.parameters?.docs,source:{originalSource:`meta.story()`,...c.input.parameters?.docs?.source}}},l.input.parameters={...l.input.parameters,docs:{...l.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: { limit: 500, helper: "Notes may not exceed 500 characters." },
+})`,...l.input.parameters?.docs?.source}}},u.input.parameters={...u.input.parameters,docs:{...u.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    limit: 120,
+    helper: "Notes may not exceed 120 characters.",
+    defaultValue:
+      "Two authors were added in revision 2 with no explanation, and both share an address with the reviewer. Please ask the editor to check.",
+  },
+})`,...u.input.parameters?.docs?.source},description:{story:`Figma's rule: let people go over, show the count in red, and keep the text so they can edit it.`,...u.input.parameters?.docs?.description}}},d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story({ args: { disabled: true } })`,...d.input.parameters?.docs?.source}}}})))()}p();export{c as Default,d as Disabled,u as OverTheLimit,l as WithLimit,f as __namedExportsOrder};
